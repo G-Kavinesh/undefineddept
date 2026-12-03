@@ -10,7 +10,10 @@ export const SITE_TITLE = "Undefined Department - Worldwide, Based in Sri Lanka"
 export const SITE_DESCRIPTION =
   "Soft, Heavy and Easy to Wear. Everyday clothing made in Colombo and shipped worldwide.";
 
-export const SITE_URL = "https://colomboclothing.com";
+// The one address the site lives at. The old colomboclothing.com addresses redirect
+// here (see next.config.ts), and canonical links, the sitemap and share images all
+// use it. Must match the primary domain set in Vercel.
+export const SITE_URL = "https://www.undefineddept.com";
 
 // Vercel sets this at build time. Only production builds are indexable, so local
 // and preview builds never end up in search results.

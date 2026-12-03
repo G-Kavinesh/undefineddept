@@ -21,7 +21,7 @@ export default function CookiesPage() {
         and never sold.
       </p>
       <p style={{ margin: 0 }}>
-        By using colomboclothing.com you consent to the use of these essential cookies.
+        By using undefineddept.com you consent to the use of these essential cookies.
         If you have questions, contact us at hello@colomboclothing.com.
       </p>
     </InfoPage>

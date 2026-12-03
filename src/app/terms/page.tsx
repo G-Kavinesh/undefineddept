@@ -11,7 +11,7 @@ export default function TermsPage() {
   return (
     <InfoPage title="Terms & conditions">
       <Section title="1. General">
-        These terms govern your use of colomboclothing.com and any purchases made through it.
+        These terms govern your use of undefineddept.com and any purchases made through it.
         By placing an order you agree to these terms in full.
       </Section>
       <Section title="2. Orders & pricing">

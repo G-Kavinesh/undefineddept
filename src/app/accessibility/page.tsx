@@ -3,7 +3,7 @@ import InfoPage from "@/components/InfoPage";
 
 export const metadata: Metadata = {
   title: "Accessibility",
-  description: "Our commitment to making colomboclothing.com accessible to everyone, following WCAG 2.1 AA.",
+  description: "Our commitment to making undefineddept.com accessible to everyone, following WCAG 2.1 AA.",
   alternates: { canonical: "/accessibility" },
 };
 
