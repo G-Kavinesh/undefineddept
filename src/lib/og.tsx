@@ -55,12 +55,15 @@ async function toJpeg(image: ImageResponse) {
 // After launch: the line-up card when there's more than one product, otherwise the
 // lead product's own card, matching the home page
 export async function siteOgImage() {
-  if (COMING_SOON) return comingSoonOgImage();
+  if (COMING_SOON) return brandOgImage();
   return products.length > 1 ? collectionOgImage() : productOgImage(products[0]);
 }
 
-async function comingSoonOgImage() {
-  const logo = await publicImage("/images/udfdpt-logo.png", 1280);
+// Until launch: the chrome logo alone on a dark card, no text. Sized so it still
+// fits when a platform crops the card to a square thumbnail (WhatsApp, iMessage
+// small previews, Slack): the logo is narrower than the card is tall, and centred.
+async function brandOgImage() {
+  const logo = await publicImage("/images/udfdpt-chrome.png", 1240);
 
   return toJpeg(
     new ImageResponse(
@@ -70,43 +73,18 @@ async function comingSoonOgImage() {
             width: "100%",
             height: "100%",
             display: "flex",
-            flexDirection: "column",
-            background: BG,
-            color: TEXT,
-            fontFamily: "IBM Plex Mono",
-            padding: "44px 64px",
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: "#0b0a09",
+            // A soft pool of light behind the logo for the chrome to reflect
+            backgroundImage: "radial-gradient(circle at 50% 48%, #2a2723 0%, #121110 45%, #080706 80%)",
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, fontWeight: 600, letterSpacing: "0.08em" }}>
-            <span>{DOMAIN}</span>
-            <span style={{ color: MUTED, fontWeight: 500 }}>SRI LANKA</span>
-          </div>
-
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-            <img src={logo} width={600} height={233} />
-            <div style={{ marginTop: 36, fontSize: 34, fontWeight: 600, letterSpacing: "0.32em", marginRight: "-0.32em" }}>
-              COMING SOON
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              borderTop: `1px solid ${BORDER}`,
-              paddingTop: 24,
-              fontSize: 18,
-              fontWeight: 500,
-              letterSpacing: "0.08em",
-              color: MUTED,
-            }}
-          >
-            PREMIUM COTTON · HEAVYWEIGHT · GARMENT-DYED · MADE IN COLOMBO
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+          <img src={logo} width={620} height={241} />
         </div>
       ),
-      { ...OG_SIZE, fonts: await fonts() }
+      OG_SIZE
     )
   );
 }
