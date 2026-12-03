@@ -66,7 +66,8 @@ export default function EmailPopup() {
     submit(fixed);
   };
 
-  if (!visible || (COMING_SOON && pathname === "/")) return null;
+  // The links page has its own signup card
+  if (!visible || (COMING_SOON && pathname === "/") || pathname === "/links") return null;
 
   return (
     <div

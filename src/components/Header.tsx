@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useCart } from "@/lib/cart-context";
+import { instagramUrl, tiktokUrl } from "@/lib/socials";
 
 export default function Header() {
   const { totalItems } = useCart();
@@ -36,22 +37,22 @@ export default function Header() {
         className="header-nav-links"
         style={{ justifySelf: "start", display: "flex", gap: 20 }}
       >
-        <a
-          href="https://instagram.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ color: "var(--text-muted)", fontWeight: 400 }}
-        >
-          Instagram
-        </a>
-        <a
-          href="https://tiktok.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ color: "var(--text-muted)", fontWeight: 400 }}
-        >
-          TikTok
-        </a>
+        {[
+          { label: "Instagram", href: instagramUrl() },
+          { label: "TikTok", href: tiktokUrl() },
+        ]
+          .filter((s) => s.href)
+          .map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "var(--text-muted)", fontWeight: 400 }}
+            >
+              {s.label}
+            </a>
+          ))}
       </div>
 
       {/* Mobile: hidden placeholder to keep grid intact */}

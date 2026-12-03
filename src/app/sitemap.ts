@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 
 // The shop and product pages are left out until launch (see SHOP_ROBOTS)
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", ...(COMING_SOON ? [] : ["/shop"]), "/contact", "/terms", "/privacy", "/cookies", "/accessibility"];
+  const pages = ["", ...(COMING_SOON ? [] : ["/shop"]), "/links", "/contact", "/terms", "/privacy", "/cookies", "/accessibility"];
   return [
     ...pages.map((path) => ({ url: `${SITE_URL}${path}` })),
     ...(COMING_SOON ? [] : products).map((p) => ({

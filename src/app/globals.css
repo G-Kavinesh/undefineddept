@@ -275,3 +275,203 @@ a:hover {
     animation: none;
   }
 }
+
+/* Links page (link in bio) */
+.lt-in {
+  animation: cs-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lt-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 18px 12px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  background: rgba(253, 251, 247, 0.62);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  color: var(--text);
+  transition: background 0.2s, border-color 0.2s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s;
+}
+
+a.lt-row:hover {
+  color: var(--text);
+  background: rgba(253, 251, 247, 0.92);
+  border-color: rgba(31, 27, 22, 0.28);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -14px rgba(31, 27, 22, 0.35);
+}
+
+a.lt-row:active {
+  transform: translateY(0);
+}
+
+.lt-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-raised);
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+
+a.lt-row:hover .lt-icon {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+}
+
+.lt-detail {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lt-arrow {
+  flex: none;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s;
+}
+
+a.lt-row:hover .lt-arrow {
+  color: var(--text);
+  transform: translateX(3px);
+}
+
+.lt-socials {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lt-socials a {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-light);
+  background: rgba(253, 251, 247, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text);
+  transition: background 0.2s, color 0.2s, border-color 0.2s,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lt-socials a:hover {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--btn-text);
+  transform: translateY(-2px);
+}
+
+.lt-updates {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  box-shadow: 0 18px 40px -22px rgba(31, 27, 22, 0.6);
+}
+
+.lt-form {
+  position: relative;
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.lt-form input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(247, 244, 238, 0.22);
+  border-radius: 8px;
+  background: rgba(247, 244, 238, 0.06);
+  color: var(--btn-text);
+  font: 400 13px "IBM Plex Mono", monospace;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.lt-form input::placeholder {
+  color: rgba(247, 244, 238, 0.45);
+}
+
+.lt-form input:focus {
+  outline: none;
+  border-color: rgba(247, 244, 238, 0.6);
+  background: rgba(247, 244, 238, 0.1);
+}
+
+.lt-form button {
+  flex: none;
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: 500 13px "IBM Plex Mono", monospace;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.lt-form button:hover {
+  opacity: 0.9;
+}
+
+.lt-form button:active {
+  transform: scale(0.97);
+}
+
+.lt-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.lt-updates :focus-visible {
+  outline-color: var(--btn-text);
+}
+
+.lt-done {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(247, 244, 238, 0.08);
+  font-size: 12px;
+  color: var(--btn-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-in {
+    animation: none;
+  }
+
+  .lt-row,
+  .lt-arrow,
+  .lt-socials a {
+    transition: none;
+  }
+
+  a.lt-row:hover,
+  a.lt-row:hover .lt-arrow,
+  .lt-socials a:hover {
+    transform: none;
+  }
+}
