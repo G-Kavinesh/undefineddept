@@ -12,7 +12,6 @@ import s from "@/components/site/site.module.css";
 
 const TICKER = [
   "Pre-order now open",
-  "First drop · 30 pieces only",
   "Undefined Tee 001",
   "Made in Colombo, Sri Lanka",
   "Free delivery in Colombo & suburbs",
