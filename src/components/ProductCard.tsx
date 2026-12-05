@@ -1,54 +1,27 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Product, formatPrice } from "@/lib/products";
+import { formatPrice, type Product, type ProductColor } from "@/lib/products";
+import { splitName } from "@/components/product/ProductShowcase";
 
-export default function ProductCard({ product }: { product: Product }) {
+// One tile in the shop grid: a product, or one colour of it, shown from the back.
+export default function ProductCard({ product, color }: { product: Product; color?: ProductColor }) {
+  const images = color?.images ?? product.images;
+  const first = images[0];
+  const { shortName } = splitName(product.name);
+  const href = `/shop/${product.slug}${color ? `?color=${encodeURIComponent(color.name)}` : ""}`;
+
   return (
-    <Link
-      href={`/shop/${product.slug}`}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        textDecoration: "none",
-        color: "var(--text)",
-      }}
-    >
-      <div
-        style={{
-          position: "relative",
-          width: "100%",
-          aspectRatio: product.imageRatio ?? "1 / 1",
-          isolation: "isolate",
-        }}
-      >
-        <Image
-          src={product.images[0].src}
-          alt={product.images[0].alt}
-          fill
-          style={{ objectFit: "contain" }}
-        />
+    <Link href={href} className="ud-card">
+      <div className="ud-card-media">
+        <Image src={first.src} alt={first.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+        {product.preorder && <span className="ud-card-tag">Pre-order</span>}
       </div>
-      <div
-        style={{
-          marginTop: 20,
-          fontSize: 13,
-          fontWeight: 500,
-          letterSpacing: "0.04em",
-          textAlign: "center",
-        }}
-      >
-        {product.name}
-      </div>
-      <div
-        style={{
-          marginTop: 8,
-          fontSize: 13,
-          fontWeight: 400,
-          color: "var(--text-muted)",
-        }}
-      >
-        {formatPrice(product.price)}
+      <div className="ud-card-info">
+        <div>
+          <div className="ud-card-name">{shortName}</div>
+          {color && <div className="ud-label">{color.name}</div>}
+        </div>
+        <div className="ud-card-price">{formatPrice(product.price)}</div>
       </div>
     </Link>
   );

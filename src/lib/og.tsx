@@ -4,7 +4,6 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { formatPrice, type Product } from "@/lib/products";
 import { products } from "@/lib/product-data";
-import { COMING_SOON } from "@/lib/site";
 
 // Share images for link previews (WhatsApp, iMessage, Instagram, Facebook, X, LinkedIn,
 // Slack, Discord, Telegram). Rendered at build time to 1200×630 — the ratio every
@@ -37,6 +36,9 @@ async function fonts() {
   ];
 }
 
+// The chrome logo, as on the site (1862 × 716)
+const CHROME_LOGO = "/images/udfdpt-chrome-hero-v2.webp";
+
 // Satori can't decode WebP, so every public image goes through sharp first.
 async function publicImage(src: string, maxSize: number) {
   const png = await sharp(join(root, "public", src))
@@ -52,18 +54,17 @@ async function toJpeg(image: ImageResponse) {
   return new Response(new Uint8Array(jpeg), { headers: { "Content-Type": "image/jpeg" } });
 }
 
-// After launch: the line-up card when there's more than one product, otherwise the
-// lead product's own card, matching the home page
+// The site's own card is the chrome logo, before and after launch. Once there's a
+// line-up of products, it shows them instead.
 export async function siteOgImage() {
-  if (COMING_SOON) return brandOgImage();
-  return products.length > 1 ? collectionOgImage() : productOgImage(products[0]);
+  return products.length > 1 ? collectionOgImage() : brandOgImage();
 }
 
-// Until launch: the chrome logo alone on a dark card, no text. Sized so it still
+// The chrome logo alone on a dark card, no text. Sized so it still
 // fits when a platform crops the card to a square thumbnail (WhatsApp, iMessage
 // small previews, Slack): the logo is narrower than the card is tall, and centred.
 async function brandOgImage() {
-  const logo = await publicImage("/images/udfdpt-chrome.png", 1240);
+  const logo = await publicImage(CHROME_LOGO, 1240);
 
   return toJpeg(
     new ImageResponse(
@@ -81,7 +82,7 @@ async function brandOgImage() {
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-          <img src={logo} width={620} height={241} />
+          <img src={logo} width={620} height={238} />
         </div>
       ),
       OG_SIZE
@@ -93,7 +94,7 @@ async function brandOgImage() {
 async function collectionOgImage() {
   const lineup = products.slice(0, 4);
   const [logo, ...photos] = await Promise.all([
-    publicImage("/images/udfdpt-logo.png", 820),
+    publicImage(CHROME_LOGO, 820),
     ...lineup.map((p) => publicImage(p.shareImage ?? p.images[0].src, 480)),
   ]);
   const tileWidth = Math.floor((1200 - 128 - 24 * (lineup.length - 1)) / lineup.length);
@@ -120,7 +121,7 @@ async function collectionOgImage() {
 
           <div style={{ display: "flex", justifyContent: "center", marginTop: 10 }}>
             {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-            <img src={logo} width={400} height={155} />
+            <img src={logo} width={400} height={154} />
           </div>
 
           <div style={{ flex: 1, display: "flex", gap: 24, marginTop: 20, marginBottom: 22 }}>
@@ -171,7 +172,7 @@ async function collectionOgImage() {
 export async function productOgImage(product: Product) {
   const [photo, logo] = await Promise.all([
     publicImage(product.shareImage ?? product.images[0].src, 1040),
-    publicImage("/images/udfdpt-logo.png", 560),
+    publicImage(CHROME_LOGO, 560),
   ]);
   const photoMeta = await sharp(join(root, "public", product.shareImage ?? product.images[0].src)).metadata();
   // Fit the photo inside a 520×520 box, keeping its aspect ratio
@@ -224,7 +225,7 @@ export async function productOgImage(product: Product) {
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-            <img src={logo} width={240} height={93} />
+            <img src={logo} width={240} height={92} />
 
             <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <div style={{ fontSize: 20, fontWeight: 500, letterSpacing: "0.12em", color: MUTED }}>

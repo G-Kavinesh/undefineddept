@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { formatPrice, type Product } from "@/lib/products";
+import { formatPrice, titleCase, type Product } from "@/lib/products";
 import {
   COMING_SOON,
   OG_VERSION,
@@ -24,7 +24,7 @@ export const TITLE_TEMPLATE = `%s — ${SITE_NAME}`;
 
 // Share preview for a product, used by both its shop page and its pre-order page.
 // Both point at the same generated card under /shop/[slug]/og.jpg.
-export function productMetadata(product: Product, path: string, title = product.name): Metadata {
+export function productMetadata(product: Product, path: string, title = titleCase(product.name)): Metadata {
   const description = `${formatPrice(product.price)}${product.preorder ? " · Pre-order now" : ""}. ${product.description}`;
   return {
     title,

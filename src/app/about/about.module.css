@@ -1,0 +1,48 @@
+/* The About page: a long read, so a slightly larger lead, plain section headings in the
+   site's label style, and a measure that stays comfortable on wide screens. */
+.story {
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.story p {
+  margin: 0 0 18px;
+}
+
+.lead {
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.story h2 {
+  margin: 56px 0 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.story strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 48px;
+}
+
+.story a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.story a:hover {
+  border-color: var(--ink);
+}

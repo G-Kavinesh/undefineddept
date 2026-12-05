@@ -1,0 +1,200 @@
+/* Home page sections: hero and statement. The tee lineup has its own
+   file (lineup.module.css); the header and footer are shared with the site. */
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  max-height: 1100px;
+  display: flex;
+  justify-content: center;
+  padding-top: var(--header-h); /* starts below the header */
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* The chrome logo behind the model: wide, sitting high so his head and shoulders
+   cross it. Both pictures stay hidden until the hero is ready (.heroReady), then
+   the logo settles in and the model rises a beat later. */
+.heroLogo {
+  position: absolute;
+  left: 50%;
+  /* Lowered by half of what the smaller size takes off, so it stays centred on
+     the same line across his shoulders */
+  top: calc(var(--header-h) + 7svh);
+  width: min(70vw, 1160px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) scale(1.05);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 1.6s var(--ease);
+  will-change: opacity, transform;
+}
+
+.heroLogo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The cut-out at full height and its own 2:3 shape, centred, standing on the
+   bottom edge of the hero */
+.heroImage {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  aspect-ratio: 2 / 3;
+  flex: none;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease) 0.18s,
+    transform 1.3s var(--ease) 0.18s;
+  will-change: opacity, transform;
+}
+
+.heroImage img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.heroReady .heroLogo {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.heroReady .heroImage {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Statement ---------- */
+
+.statement {
+  padding: clamp(64px, 7vw, 112px) clamp(16px, 3vw, 40px);
+  text-align: center;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.statement :global(.ud-label) {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* One line on wider screens; it wraps only on phones */
+.statementText {
+  margin: 0;
+  white-space: nowrap;
+  font-size: clamp(26px, 3.4vw, 52px);
+  line-height: 1.12;
+}
+
+/* Burgundy disappears on black, so the accent is the paper colour, dimmed */
+.statementText em {
+  font-style: inherit;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.statementSub {
+  margin: clamp(20px, 2.4vw, 32px) auto 0;
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Instagram ---------- */
+
+.follow {
+  display: flex;
+  justify-content: center;
+  padding: clamp(56px, 7vw, 104px) clamp(16px, 3vw, 40px);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.followLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+}
+
+.followLabel {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.followHandle {
+  font-size: clamp(28px, 4.4vw, 64px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--ease);
+}
+
+.followLink:hover .followHandle {
+  border-bottom-color: currentColor;
+}
+
+/* ---------- Scroll reveal ---------- */
+
+.ready .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+}
+
+.ready .revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  /* Full width, as tall as the cut-out needs */
+  .hero {
+    height: auto;
+    min-height: 0;
+    /* header, gap, logo (68vw wide = 30vw tall), gap, then the model */
+    padding-top: calc(var(--header-h) + 40vw);
+  }
+
+  .heroImage {
+    width: 80vw;
+    height: auto;
+  }
+
+  /* Smaller and centred in the space above the model. Nudged right a touch:
+     the big U and D pull the eye left of the image's true middle. */
+  .heroLogo {
+    top: calc(var(--header-h) + 5vw);
+    left: calc(50% + 1vw);
+    width: 68vw;
+  }
+
+  .statementText {
+    white-space: normal;
+    max-width: 16ch;
+    margin: 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroImage,
+  .heroLogo {
+    transition: none;
+  }
+
+  .ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

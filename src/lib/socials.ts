@@ -13,13 +13,13 @@ export const SOCIALS = {
   whatsapp: "",
 };
 
-export const CONTACT_EMAIL = "undefineddept@gmail.com";
+export const CONTACT_EMAIL = "hello@undefineddept.com";
 
-export const WEBSITE_URL = "https://www.undefineddept.com";
+export const WEBSITE_URL = "https://undefineddept.com";
 export const WEBSITE_LABEL = "undefineddept.com";
 
 export const instagramUrl = (handle = SOCIALS.instagram) =>
-  handle ? `https://instagram.com/${handle}` : "";
+  handle ? `https://www.instagram.com/${handle}/` : "";
 
 export const tiktokUrl = (handle = SOCIALS.tiktok) =>
   handle ? `https://www.tiktok.com/@${handle}` : "";

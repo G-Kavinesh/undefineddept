@@ -6,8 +6,6 @@ const MEASUREMENTS = [
   { size: "S", chest: "106", length: "70", shoulder: "54" },
   { size: "M", chest: "112", length: "72", shoulder: "56" },
   { size: "L", chest: "118", length: "74", shoulder: "58" },
-  { size: "XL", chest: "124", length: "76", shoulder: "60" },
-  { size: "XXL", chest: "130", length: "78", shoulder: "62" },
 ];
 
 const cellStyle: React.CSSProperties = {
@@ -19,6 +17,9 @@ const cellStyle: React.CSSProperties = {
 
 const headerCellStyle: React.CSSProperties = {
   ...cellStyle,
+  fontSize: 11,
+  letterSpacing: "0.06em",
+  textTransform: "uppercase",
   fontWeight: 500,
   color: "var(--text)",
   borderBottom: "1px solid var(--text)",
@@ -81,8 +82,7 @@ export default function SizeGuide({
           overflow: "auto",
           padding: "40px 32px",
           position: "relative",
-          border: "1px solid var(--border-light)",
-          borderRadius: 12,
+          border: "1px solid var(--line)",
         }}
       >
         {/* Close */}
@@ -123,15 +123,8 @@ export default function SizeGuide({
           />
         </button>
 
-        <h2
-          style={{
-            margin: 0,
-            fontSize: 15,
-            fontWeight: 500,
-            letterSpacing: "0.02em",
-            textAlign: "center",
-          }}
-        >
+        <div className="ud-label">Undefined Tee 001 — Measurements</div>
+        <h2 className="ud-display" style={{ margin: "12px 0 0", fontSize: 30 }}>
           Size guide
         </h2>
 
@@ -141,7 +134,6 @@ export default function SizeGuide({
             fontSize: 12,
             lineHeight: 1.6,
             color: "var(--text-muted)",
-            textAlign: "center",
           }}
         >
           All measurements in centimetres. Oversize fit — if between sizes, size down for
@@ -154,7 +146,7 @@ export default function SizeGuide({
             width: "100%",
             marginTop: 24,
             borderCollapse: "collapse",
-            fontFamily: "'IBM Plex Mono', monospace",
+            fontFamily: "var(--font-sans)",
           }}
         >
           <thead>
@@ -181,15 +173,7 @@ export default function SizeGuide({
 
         {/* How to measure */}
         <div style={{ marginTop: 24 }}>
-          <h3
-            style={{
-              margin: "0 0 12px",
-              fontSize: 12,
-              fontWeight: 500,
-              letterSpacing: "0.02em",
-              color: "var(--text)",
-            }}
-          >
+          <h3 className="ud-label ud-label-ink" style={{ margin: "0 0 12px", fontWeight: 500 }}>
             How to measure
           </h3>
           <div

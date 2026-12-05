@@ -1,9 +1,14 @@
 import { randomInt } from "node:crypto";
+import { after } from "next/server";
 import { hasSession } from "@/lib/admin-session";
+import { newPreorderNotice, preorderConfirmation } from "@/lib/emails";
+import { sendMail, SHOP_INBOX } from "@/lib/mail";
 import { isValidEmail } from "@/lib/email-rules";
 import { getProduct } from "@/lib/product-data";
 import { PREORDER_STATUSES, type Preorder, type PreorderStatus } from "@/lib/preorders";
 import { clientIp, hit, redis } from "@/lib/redis";
+import { DROP_LIMIT } from "@/lib/site";
+import { retakePiece, returnPiece, takePiece } from "@/lib/stock";
 
 // Each pre-order is stored as JSON under preorder:<id>, and its id goes in a sorted
 // set scored by order time so the admin list reads oldest first.
@@ -71,6 +76,16 @@ export async function POST(request: Request) {
     return reject("Couldn't place your pre-order just now. Please try again.", 500);
   }
 
+  // One piece of the drop for this order, or sold out
+  try {
+    if (!(await takePiece())) {
+      return reject(`Sold out: all ${DROP_LIMIT} pieces of the first drop have been reserved.`, 409);
+    }
+  } catch (err) {
+    console.error("Pre-order stock check failed", err);
+    return reject("Couldn't place your pre-order just now. Please try again.", 500);
+  }
+
   const preorder: Preorder = {
     id: newId(),
     productSlug: product.slug,
@@ -94,11 +109,23 @@ export async function POST(request: Request) {
       ["SET", recordKey(preorder.id), JSON.stringify(preorder)],
       ["ZADD", KEY, Date.now(), preorder.id]
     );
-    return Response.json({ id: preorder.id });
   } catch (err) {
     console.error("Saving pre-order failed", err);
+    await returnPiece().catch(() => {});
     return reject("Couldn't place your pre-order just now. Please try again.", 500);
   }
+
+  // The customer's confirmation and the shop's copy go out after the reply, so the
+  // customer isn't kept waiting and a mail problem can't undo the order
+  after(async () => {
+    const emails = [preorderConfirmation(preorder, product.preorderNote), newPreorderNotice(preorder, SHOP_INBOX)];
+    const results = await Promise.allSettled(emails.map(sendMail));
+    results.forEach((r, i) => {
+      if (r.status === "rejected") console.error(`Pre-order email failed: "${emails[i].subject}"`, r.reason);
+    });
+  });
+
+  return Response.json({ id: preorder.id });
 }
 
 // Listing pre-orders or changing their status needs an admin session (see
@@ -141,8 +168,12 @@ export async function PATCH(request: Request) {
   try {
     const [stored] = (await redis(["GET", recordKey(id)])) as (string | null)[];
     if (!stored) return reject("Pre-order not found", 404);
+    const previous = (JSON.parse(stored) as Preorder).status;
     const preorder: Preorder = { ...JSON.parse(stored), status };
     await redis(["SET", recordKey(id), JSON.stringify(preorder)]);
+    // Cancelling frees the order's piece; un-cancelling takes it again
+    if (previous !== "cancelled" && status === "cancelled") await returnPiece();
+    if (previous === "cancelled" && status !== "cancelled") await retakePiece();
     return Response.json({ preorder });
   } catch (err) {
     console.error("Updating pre-order failed", err);

@@ -1,51 +1,34 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import PageShell, { PageHead } from "@/components/site/PageShell";
+import InfoNav from "@/components/site/InfoNav";
 
+// Contact, order status and the legal pages: the page title, the help pages listed
+// down the left, and the content on the right.
 export default function InfoPage({
   title,
+  intro,
   children,
 }: {
   title: string;
+  intro?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      <Header />
+    <PageShell>
+      <PageHead label="(Help)" title={title} intro={intro} />
+      <div className="ud-wrap ud-info">
+        <InfoNav />
+        <div className="ud-prose">{children}</div>
+      </div>
+    </PageShell>
+  );
+}
 
-      <main
-        style={{
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          padding: "40px 20px 48px",
-        }}
-      >
-        <h1
-          style={{
-            margin: 0,
-            fontSize: 18,
-            fontWeight: 500,
-            letterSpacing: "0.02em",
-          }}
-        >
-          {title}
-        </h1>
-        <div
-          style={{
-            marginTop: 36,
-            maxWidth: 600,
-            width: "100%",
-            fontSize: 13,
-            lineHeight: 1.8,
-            color: "var(--text-muted)",
-          }}
-        >
-          {children}
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+// A numbered part of a legal page: "1. General"
+export function InfoSection({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="ud-info-section">
+      <h2>{title}</h2>
+      <p>{children}</p>
+    </section>
   );
 }

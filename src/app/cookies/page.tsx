@@ -22,7 +22,7 @@ export default function CookiesPage() {
       </p>
       <p style={{ margin: 0 }}>
         By using undefineddept.com you consent to the use of these essential cookies.
-        If you have questions, contact us at hello@colomboclothing.com.
+        If you have questions, contact us at hello@undefineddept.com.
       </p>
     </InfoPage>
   );

@@ -1,0 +1,126 @@
+/* Preloader: the UDFDPT. script draws itself in white on graphite, fills, the full
+   stop lands, then two curtains lift to show the page. It is hidden unless the
+   inline script in the root layout turned it on (html.pl-on): first visit of a
+   session, JavaScript running, and motion allowed. */
+
+html.pl-lock {
+  overflow: hidden;
+}
+
+.preloader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+}
+html.pl-on .preloader {
+  display: block;
+}
+.preloader.is-exiting {
+  pointer-events: none;
+}
+
+.pl-curtain {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0% 0);
+}
+.pl-curtain--back {
+  background: var(--paper);
+}
+.pl-curtain--front {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 42%, #1a1e26 0%, #0d0f13 55%, #08090c 100%);
+}
+
+.pl-stage {
+  width: min(76vw, 780px);
+  display: grid;
+  gap: clamp(22px, 4vw, 40px);
+}
+.pl-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1779.5 / 697;
+}
+.pl-art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pl-logo {
+  opacity: 0;
+  transform: scale(0.94);
+  transform-origin: 50% 55%;
+}
+.pl-stroke {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.9;
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+.pl-fill {
+  clip-path: polygon(0 0, 0 0, -13% 100%, 0 100%);
+}
+.pl-dot-fill {
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.pl-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 500 10.5px/1 var(--font-sans);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #8d95a3;
+}
+.pl-bar {
+  flex: 1;
+  height: 1px;
+  background: #262a33;
+  position: relative;
+  overflow: hidden;
+}
+.pl-bar i {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #5b616c, #fff 70%);
+}
+.pl-count {
+  min-width: 4ch;
+  text-align: right;
+  color: #fff;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .pl-stage {
+    width: 84vw;
+  }
+  .pl-meta {
+    gap: 12px;
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none !important;
+  }
+  html.pl-lock {
+    overflow: auto;
+  }
+}

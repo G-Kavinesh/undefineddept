@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import SilkBackground from "@/components/SilkBackground";
+import { Glyph, InstagramIcon, TikTokIcon } from "@/components/site/icons";
 import { BotTrap, SignupError } from "@/components/SignupFields";
 import { addSubscriber, type SignupResult } from "@/lib/subscribers";
 import { COMING_SOON, SITE_NAME } from "@/lib/site";
@@ -281,7 +282,7 @@ function UpdatesCard() {
             submit(fixed);
           }}
           onKeep={() => submit(email, true)}
-          style={{ marginTop: 10, color: "rgba(247,244,238,0.7)" }}
+          style={{ marginTop: 10, color: "rgba(255,255,255,0.7)" }}
         />
       )}
     </section>
@@ -290,33 +291,6 @@ function UpdatesCard() {
 
 /* Icons: filled brand glyphs on a 24 grid, in the text colour so they sit with the
    rest of the page */
-
-function Glyph({ children }: { children: React.ReactNode }) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden focusable="false">
-      {children}
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <Glyph>
-      <path
-        fillRule="evenodd"
-        d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"
-      />
-    </Glyph>
-  );
-}
-
-function TikTokIcon() {
-  return (
-    <Glyph>
-      <path d="M16.6 2h-3.4v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6z" />
-    </Glyph>
-  );
-}
 
 function WhatsAppIcon() {
   return (

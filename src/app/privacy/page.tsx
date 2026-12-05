@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import InfoPage from "@/components/InfoPage";
+import InfoPage, { InfoSection as Section } from "@/components/InfoPage";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -27,26 +27,8 @@ export default function PrivacyPage() {
       </Section>
       <Section title="Your rights">
         You may request access to, correction of, or deletion of your personal data at any
-        time by contacting us at hello@colomboclothing.com.
+        time by contacting us at hello@undefineddept.com.
       </Section>
     </InfoPage>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div style={{ marginBottom: 28 }}>
-      <h2
-        style={{
-          fontSize: 13,
-          fontWeight: 500,
-          color: "var(--text)",
-          margin: "0 0 8px",
-        }}
-      >
-        {title}
-      </h2>
-      <p style={{ margin: 0 }}>{children}</p>
-    </div>
   );
 }

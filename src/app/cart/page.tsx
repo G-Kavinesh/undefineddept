@@ -2,230 +2,94 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import PageShell, { PageHead } from "@/components/site/PageShell";
 import { useCart } from "@/lib/cart-context";
 import { formatPrice } from "@/lib/products";
 
 export default function CartPage() {
-  const { items, removeItem, updateQuantity, totalPrice } = useCart();
+  const { items, removeItem, updateQuantity, totalItems, totalPrice } = useCart();
 
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      <Header />
+    <PageShell>
+      <PageHead label="(Bag)" title="Your bag" aside={`${totalItems} ${totalItems === 1 ? "item" : "items"}`} />
 
-      <main
-        style={{
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          padding: "40px 20px 48px",
-        }}
-      >
-        <h1
-          style={{
-            margin: 0,
-            fontSize: 18,
-            fontWeight: 500,
-            letterSpacing: "0.02em",
-          }}
-        >
-          Your bag
-        </h1>
-
-        {items.length === 0 ? (
-          <div
-            style={{
-              marginTop: 64,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 24,
-            }}
-          >
-            <div style={{ fontSize: 13, color: "var(--text-muted)" }}>
-              Your bag is empty
-            </div>
-            <Link
-              href="/"
-              style={{
-                fontSize: 13,
-                fontWeight: 500,
-                letterSpacing: "0.02em",
-                color: "var(--text)",
-                borderBottom: "1px solid var(--text)",
-                paddingBottom: 2,
-              }}
-            >
-              Continue shopping
-            </Link>
-          </div>
-        ) : (
-          <div style={{ width: "100%", maxWidth: 680, marginTop: 36 }}>
-            {/* Items */}
+      {items.length === 0 ? (
+        <div className="ud-wrap" style={{ paddingTop: 64, paddingBottom: 112 }}>
+          <p style={{ margin: "0 0 28px", fontSize: 14, color: "var(--muted)" }}>Your bag is empty.</p>
+          <Link href="/shop" className="ud-btn">
+            Shop now <span className="ud-arrow">→</span>
+          </Link>
+        </div>
+      ) : (
+        <div className="ud-wrap ud-split">
+          <ul className="ud-lines">
             {items.map((item) => (
-              <div
-                key={`${item.slug}-${item.size}`}
-                className="cart-item-grid"
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "80px 1fr auto",
-                  gap: 20,
-                  padding: "24px 0",
-                  borderBottom: "1px solid var(--border)",
-                  alignItems: "start",
-                }}
-              >
-                <Link href={`/shop/${item.slug}`}>
-                  <div style={{ position: "relative", width: 80, height: 80 }}>
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      style={{ objectFit: "contain" }}
-                    />
-                  </div>
+              <li key={`${item.slug}-${item.size}`} className="ud-line">
+                <Link href={`/shop/${item.slug}`} className="ud-line-media" tabIndex={-1} aria-hidden>
+                  <Image src={item.image} alt="" fill sizes="96px" />
                 </Link>
-
-                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                  <Link
-                    href={`/shop/${item.slug}`}
-                    style={{
-                      fontSize: 13,
-                      fontWeight: 500,
-                      letterSpacing: "0.04em",
-                      color: "var(--text)",
-                    }}
-                  >
+                <div className="ud-line-body">
+                  <Link href={`/shop/${item.slug}`} className="ud-line-name">
                     {item.name}
                   </Link>
-                  <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
-                    Size: {item.size}
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 8 }}>
+                  <div className="ud-label">Size {item.size}</div>
+                  <div className="ud-qty" role="group" aria-label={`Quantity of ${item.name}, size ${item.size}`}>
                     <button
+                      type="button"
                       onClick={() => updateQuantity(item.slug, item.size, item.quantity - 1)}
-                      style={{
-                        width: 28,
-                        height: 28,
-                        border: "1px solid var(--border-light)",
-                        borderRadius: 4,
-                        background: "none",
-                        cursor: "pointer",
-                        font: "500 14px 'IBM Plex Mono', monospace",
-                        color: "var(--text)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
+                      aria-label="One less"
                     >
                       &minus;
                     </button>
-                    <span style={{ fontSize: 13, fontWeight: 500, minWidth: 20, textAlign: "center", fontVariantNumeric: "tabular-nums" }}>
-                      {item.quantity}
-                    </span>
+                    <span aria-live="polite">{item.quantity}</span>
                     <button
+                      type="button"
                       onClick={() => updateQuantity(item.slug, item.size, item.quantity + 1)}
-                      style={{
-                        width: 28,
-                        height: 28,
-                        border: "1px solid var(--border-light)",
-                        borderRadius: 4,
-                        background: "none",
-                        cursor: "pointer",
-                        font: "500 14px 'IBM Plex Mono', monospace",
-                        color: "var(--text)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
+                      aria-label="One more"
                     >
                       +
                     </button>
-                    <button
-                      onClick={() => removeItem(item.slug, item.size)}
-                      style={{
-                        border: 0,
-                        background: "none",
-                        cursor: "pointer",
-                        fontSize: 11,
-                        color: "var(--text-muted)",
-                        marginLeft: 8,
-                      }}
-                    >
-                      Remove
-                    </button>
                   </div>
                 </div>
-
-                <div className="cart-item-price" style={{ fontSize: 13, fontWeight: 400, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
-                  {formatPrice(item.price * item.quantity)}
+                <div className="ud-line-end">
+                  <span className="ud-line-price">{formatPrice(item.price * item.quantity)}</span>
+                  <button type="button" className="ud-link ud-link-muted" onClick={() => removeItem(item.slug, item.size)}>
+                    Remove
+                  </button>
                 </div>
-              </div>
+              </li>
             ))}
+          </ul>
 
-            {/* Totals */}
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                padding: "28px 0",
-                fontSize: 15,
-                fontWeight: 500,
-                fontVariantNumeric: "tabular-nums",
-              }}
-            >
-              <span>Total</span>
-              <span>{formatPrice(totalPrice)}</span>
-            </div>
-
-            {/* Actions */}
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 16,
-              }}
-            >
-              <Link
-                href="/checkout"
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "100%",
-                  maxWidth: 400,
-                  height: 48,
-                  borderRadius: 6,
-                  background: "var(--btn-bg)",
-                  color: "var(--btn-text)",
-                  fontSize: 13,
-                  fontWeight: 500,
-                  letterSpacing: "0.04em",
-                  textDecoration: "none",
-                }}
-              >
-                CHECKOUT
+          <aside className="ud-sticky">
+            <div className="ud-summary">
+              <div className="ud-label ud-label-ink" style={{ marginBottom: 8 }}>
+                Summary
+              </div>
+              <div className="ud-summary-row">
+                <span>Subtotal</span>
+                <span>{formatPrice(totalPrice)}</span>
+              </div>
+              <div className="ud-summary-row" style={{ color: "var(--muted)" }}>
+                <span>Shipping</span>
+                <span>Free</span>
+              </div>
+              <div className="ud-summary-row ud-summary-total">
+                <span>Total</span>
+                <span>{formatPrice(totalPrice)}</span>
+              </div>
+              <Link href="/checkout" className="ud-btn ud-btn-block" style={{ marginTop: 20 }}>
+                Checkout <span className="ud-arrow">→</span>
               </Link>
-              <Link
-                href="/"
-                style={{
-                  fontSize: 12,
-                  color: "var(--text-muted)",
-                  borderBottom: "1px solid var(--border-light)",
-                  paddingBottom: 2,
-                }}
-              >
+            </div>
+            <div style={{ marginTop: 18, textAlign: "center" }}>
+              <Link href="/shop" className="ud-link ud-link-muted">
                 Continue shopping
               </Link>
             </div>
-          </div>
-        )}
-      </main>
-
-      <Footer />
-    </div>
+          </aside>
+        </div>
+      )}
+    </PageShell>
   );
 }

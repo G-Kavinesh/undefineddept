@@ -17,7 +17,7 @@ const inputStyle: React.CSSProperties = {
   padding: "0 12px",
   border: "1px solid var(--border-light)",
   background: "transparent",
-  font: "400 13px 'IBM Plex Mono', monospace",
+  font: "400 13px var(--font-sans)",
   letterSpacing: "0.04em",
   color: "var(--text)",
   boxSizing: "border-box",
@@ -151,7 +151,7 @@ export default function AdminDashboard() {
           <h1 style={{ margin: 0, fontSize: 18, fontWeight: 600, letterSpacing: "0.08em" }}>
             DASHBOARD
           </h1>
-          <button onClick={handleLogout} style={{ padding: "6px 16px", border: "1px solid var(--border-light)", background: "transparent", color: "var(--text-muted)", font: "500 11px 'IBM Plex Mono', monospace", letterSpacing: "0.08em", cursor: "pointer" }}>
+          <button onClick={handleLogout} style={{ padding: "6px 16px", border: "1px solid var(--border-light)", background: "transparent", color: "var(--text-muted)", font: "500 11px var(--font-sans)", letterSpacing: "0.08em", cursor: "pointer" }}>
             LOGOUT
           </button>
         </div>
@@ -168,7 +168,7 @@ export default function AdminDashboard() {
                 borderBottom: tab === t ? "2px solid var(--text)" : "2px solid transparent",
                 background: "transparent",
                 color: tab === t ? "var(--text)" : "var(--text-muted)",
-                font: "500 12px 'IBM Plex Mono', monospace",
+                font: "500 12px var(--font-sans)",
                 letterSpacing: "0.08em",
                 cursor: "pointer",
                 marginBottom: -1,
@@ -247,7 +247,7 @@ function LoginScreen({ password, setPassword, error, lockedUntil, onUnlock, onSu
               border: 0,
               background: locked ? "var(--text-muted)" : "var(--btn-bg)",
               color: "var(--btn-text)",
-              font: "500 13px 'IBM Plex Mono', monospace",
+              font: "500 13px var(--font-sans)",
               letterSpacing: "0.08em",
               cursor: locked ? "default" : "pointer",
             }}
@@ -462,7 +462,7 @@ function PreordersTab({ onSessionExpired }: { onSessionExpired: () => void }) {
               border: filter === key ? "1px solid var(--text)" : "1px solid var(--border-light)",
               background: filter === key ? "var(--btn-bg)" : "transparent",
               color: filter === key ? "var(--btn-text)" : "var(--text-muted)",
-              font: "500 11px 'IBM Plex Mono', monospace",
+              font: "500 11px var(--font-sans)",
               letterSpacing: "0.08em",
               cursor: "pointer",
             }}
@@ -518,17 +518,17 @@ function PreordersTab({ onSessionExpired }: { onSessionExpired: () => void }) {
 
               {order.status === "pending" && (
                 <div style={{ marginTop: 16, display: "flex", gap: 12 }}>
-                  <button onClick={() => updateStatus(order.id, "verified")} style={{ padding: "8px 20px", border: 0, background: "#34a853", color: "#fff", font: "500 11px 'IBM Plex Mono', monospace", letterSpacing: "0.08em", cursor: "pointer" }}>
+                  <button onClick={() => updateStatus(order.id, "verified")} style={{ padding: "8px 20px", border: 0, background: "#34a853", color: "#fff", font: "500 11px var(--font-sans)", letterSpacing: "0.08em", cursor: "pointer" }}>
                     VERIFY
                   </button>
-                  <button onClick={() => updateStatus(order.id, "cancelled")} style={{ padding: "8px 20px", border: "1px solid #ea4335", background: "transparent", color: "#ea4335", font: "500 11px 'IBM Plex Mono', monospace", letterSpacing: "0.08em", cursor: "pointer" }}>
+                  <button onClick={() => updateStatus(order.id, "cancelled")} style={{ padding: "8px 20px", border: "1px solid #ea4335", background: "transparent", color: "#ea4335", font: "500 11px var(--font-sans)", letterSpacing: "0.08em", cursor: "pointer" }}>
                     CANCEL
                   </button>
                 </div>
               )}
               {order.status === "cancelled" && (
                 <div style={{ marginTop: 16 }}>
-                  <button onClick={() => updateStatus(order.id, "pending")} style={{ padding: "8px 20px", border: "1px solid var(--border-light)", background: "transparent", color: "var(--text-muted)", font: "500 11px 'IBM Plex Mono', monospace", letterSpacing: "0.08em", cursor: "pointer" }}>
+                  <button onClick={() => updateStatus(order.id, "pending")} style={{ padding: "8px 20px", border: "1px solid var(--border-light)", background: "transparent", color: "var(--text-muted)", font: "500 11px var(--font-sans)", letterSpacing: "0.08em", cursor: "pointer" }}>
                     RESTORE
                   </button>
                 </div>
@@ -602,28 +602,28 @@ function ProductsTab() {
               <div style={{ marginTop: 16, display: "flex", gap: 12 }}>
                 <button
                   onClick={() => setEditingSlug(product.slug)}
-                  style={{ padding: "8px 20px", border: "1px solid var(--text)", background: "transparent", color: "var(--text)", font: "500 11px 'IBM Plex Mono', monospace", letterSpacing: "0.08em", cursor: "pointer" }}
+                  style={{ padding: "8px 20px", border: "1px solid var(--text)", background: "transparent", color: "var(--text)", font: "500 11px var(--font-sans)", letterSpacing: "0.08em", cursor: "pointer" }}
                 >
                   EDIT
                 </button>
                 <button
                   onClick={() => updateProduct(product.slug, { preorder: !product.preorder })}
-                  style={{ padding: "8px 20px", border: "1px solid var(--border-light)", background: "transparent", color: "var(--text-muted)", font: "500 11px 'IBM Plex Mono', monospace", letterSpacing: "0.08em", cursor: "pointer" }}
+                  style={{ padding: "8px 20px", border: "1px solid var(--border-light)", background: "transparent", color: "var(--text-muted)", font: "500 11px var(--font-sans)", letterSpacing: "0.08em", cursor: "pointer" }}
                 >
                   {product.preorder ? "DISABLE PREORDER" : "ENABLE PREORDER"}
                 </button>
                 {confirmDelete === product.slug ? (
                   <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                     <span style={{ fontSize: 11, color: "#ea4335", letterSpacing: "0.06em" }}>CONFIRM?</span>
-                    <button onClick={() => { deleteProduct(product.slug); setConfirmDelete(null); }} style={{ padding: "8px 16px", border: 0, background: "#ea4335", color: "#fff", font: "500 11px 'IBM Plex Mono', monospace", letterSpacing: "0.08em", cursor: "pointer" }}>
+                    <button onClick={() => { deleteProduct(product.slug); setConfirmDelete(null); }} style={{ padding: "8px 16px", border: 0, background: "#ea4335", color: "#fff", font: "500 11px var(--font-sans)", letterSpacing: "0.08em", cursor: "pointer" }}>
                       YES
                     </button>
-                    <button onClick={() => setConfirmDelete(null)} style={{ padding: "8px 16px", border: "1px solid var(--border-light)", background: "transparent", color: "var(--text-muted)", font: "500 11px 'IBM Plex Mono', monospace", letterSpacing: "0.08em", cursor: "pointer" }}>
+                    <button onClick={() => setConfirmDelete(null)} style={{ padding: "8px 16px", border: "1px solid var(--border-light)", background: "transparent", color: "var(--text-muted)", font: "500 11px var(--font-sans)", letterSpacing: "0.08em", cursor: "pointer" }}>
                       NO
                     </button>
                   </div>
                 ) : (
-                  <button onClick={() => setConfirmDelete(product.slug)} style={{ padding: "8px 20px", border: "1px solid #ea4335", background: "transparent", color: "#ea4335", font: "500 11px 'IBM Plex Mono', monospace", letterSpacing: "0.08em", cursor: "pointer" }}>
+                  <button onClick={() => setConfirmDelete(product.slug)} style={{ padding: "8px 20px", border: "1px solid #ea4335", background: "transparent", color: "#ea4335", font: "500 11px var(--font-sans)", letterSpacing: "0.08em", cursor: "pointer" }}>
                     DELETE
                   </button>
                 )}
@@ -726,10 +726,10 @@ function ProductEditor({ product, onSave, onCancel }: {
       )}
 
       <div style={{ display: "flex", gap: 12, marginTop: 8 }}>
-        <button onClick={handleSave} style={{ padding: "8px 24px", border: 0, background: "var(--btn-bg)", color: "var(--btn-text)", font: "500 11px 'IBM Plex Mono', monospace", letterSpacing: "0.08em", cursor: "pointer" }}>
+        <button onClick={handleSave} style={{ padding: "8px 24px", border: 0, background: "var(--btn-bg)", color: "var(--btn-text)", font: "500 11px var(--font-sans)", letterSpacing: "0.08em", cursor: "pointer" }}>
           SAVE CHANGES
         </button>
-        <button onClick={onCancel} style={{ padding: "8px 24px", border: "1px solid var(--border-light)", background: "transparent", color: "var(--text-muted)", font: "500 11px 'IBM Plex Mono', monospace", letterSpacing: "0.08em", cursor: "pointer" }}>
+        <button onClick={onCancel} style={{ padding: "8px 24px", border: "1px solid var(--border-light)", background: "transparent", color: "var(--text-muted)", font: "500 11px var(--font-sans)", letterSpacing: "0.08em", cursor: "pointer" }}>
           CANCEL
         </button>
       </div>
@@ -801,7 +801,7 @@ function SubscribersTab({ onSessionExpired }: { onSessionExpired: () => void }) 
         {subscribers && subscribers.length > 0 && (
           <button
             onClick={copyAll}
-            style={{ padding: "8px 16px", border: "1px solid var(--border-light)", background: "transparent", color: "var(--text-muted)", font: "500 11px 'IBM Plex Mono', monospace", letterSpacing: "0.08em", cursor: "pointer" }}
+            style={{ padding: "8px 16px", border: "1px solid var(--border-light)", background: "transparent", color: "var(--text-muted)", font: "500 11px var(--font-sans)", letterSpacing: "0.08em", cursor: "pointer" }}
           >
             {copied ? "COPIED" : "COPY ALL EMAILS"}
           </button>
@@ -836,7 +836,7 @@ function SubscribersTab({ onSessionExpired }: { onSessionExpired: () => void }) 
               <span style={{ fontSize: 11, color: "var(--text-muted)" }}>{new Date(joinedAt).toLocaleDateString()}</span>
               <button
                 onClick={() => removeSubscriber(email)}
-                style={{ border: 0, background: "none", color: "var(--text-muted)", font: "400 11px 'IBM Plex Mono', monospace", cursor: "pointer", letterSpacing: "0.06em" }}
+                style={{ border: 0, background: "none", color: "var(--text-muted)", font: "400 11px var(--font-sans)", cursor: "pointer", letterSpacing: "0.06em" }}
               >
                 REMOVE
               </button>

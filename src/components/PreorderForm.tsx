@@ -3,33 +3,14 @@
 import { useState, FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Link from "next/link";
+import PageShell, { PageHead } from "@/components/site/PageShell";
 import { useProducts } from "@/lib/product-context";
-import { formatPrice, imagesFor } from "@/lib/products";
+import { formatPrice, imagesFor, titleCase } from "@/lib/products";
+import { splitName } from "@/components/product/ProductShowcase";
 import { placePreorder } from "@/lib/preorders";
 import { BotTrap } from "@/components/SignupFields";
-
-const inputStyle: React.CSSProperties = {
-  width: "100%",
-  height: 44,
-  padding: "0 12px",
-  border: "1px solid var(--border-light)",
-  borderRadius: 6,
-  background: "transparent",
-  font: "400 13px 'IBM Plex Mono', monospace",
-  color: "var(--text)",
-  boxSizing: "border-box",
-};
-
-const labelStyle: React.CSSProperties = {
-  fontSize: 12,
-  fontWeight: 400,
-  letterSpacing: "0.02em",
-  color: "var(--text-muted)",
-  marginBottom: 6,
-  display: "block",
-};
+import { DELIVERY_ELSEWHERE, DELIVERY_NOTE } from "@/lib/site";
 
 export default function PreorderForm({ slug }: { slug: string }) {
   const { getProduct } = useProducts();
@@ -44,15 +25,14 @@ export default function PreorderForm({ slug }: { slug: string }) {
 
   if (!product) {
     return (
-      <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-        <Header />
-        <main style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "48px 20px" }}>
-          <div style={{ fontSize: 13, letterSpacing: "0.02em", color: "var(--text-muted)" }}>
-            Product not found
-          </div>
-        </main>
-        <Footer />
-      </div>
+      <PageShell>
+        <PageHead label="(Pre-order)" title="Not found" intro="This piece doesn't exist, or it's no longer available to pre-order." />
+        <div className="ud-wrap" style={{ paddingTop: 48, paddingBottom: 112 }}>
+          <Link href="/shop" className="ud-btn">
+            Back to shop <span className="ud-arrow">→</span>
+          </Link>
+        </div>
+      </PageShell>
     );
   }
 
@@ -88,193 +68,122 @@ export default function PreorderForm({ slug }: { slug: string }) {
     setSubmitting(false);
   };
 
+  const { code, shortName } = splitName(product.name);
+  const back = `/shop/${product.slug}${color ? `?color=${encodeURIComponent(color)}` : ""}`;
+
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      <Header />
+    <PageShell>
+      <PageHead
+        label={code ? `(Pre-order) ${code}` : "(Pre-order)"}
+        title="Pre-order"
+        intro="Reserve yours now and pay in cash when it arrives. We'll call or email to confirm your order before it ships."
+      />
 
-      <main
-        style={{
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          padding: "40px 20px 48px",
-        }}
-      >
-        <h1 style={{ margin: 0, fontSize: 18, fontWeight: 500, letterSpacing: "0.02em" }}>
-          Preorder
-        </h1>
-
-        {/* Product summary */}
-        <div
-          style={{
-            marginTop: 32,
-            width: "100%",
-            maxWidth: 480,
-            display: "flex",
-            gap: 20,
-            padding: "20px 0",
-            borderBottom: "1px solid var(--border)",
-          }}
-        >
-          <div style={{ position: "relative", width: 80, height: 80, flexShrink: 0 }}>
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              style={{ objectFit: "contain" }}
-            />
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <div style={{ fontSize: 13, fontWeight: 500, letterSpacing: "0.04em" }}>
-              {product.name}
-            </div>
-            {color && (
-              <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
-                Colour: {color}
-              </div>
-            )}
-            <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
-              Size: {size}
-            </div>
-            <div style={{ fontSize: 13, fontWeight: 400, marginTop: 4 }}>
-              {formatPrice(product.price)}
-            </div>
-            {product.preorderNote && (
-              <div style={{ fontSize: 11, color: "var(--text-muted)", marginTop: 4 }}>
-                {product.preorderNote}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Preorder form */}
-        <form
-          onSubmit={handleSubmit}
-          style={{
-            width: "100%",
-            maxWidth: 480,
-            marginTop: 32,
-            display: "flex",
-            flexDirection: "column",
-            gap: 20,
-          }}
-        >
-          <div style={{ fontSize: 13, fontWeight: 500, letterSpacing: "0.02em", marginBottom: 4 }}>
-            Your details
-          </div>
-
+      <form onSubmit={handleSubmit} className="ud-wrap ud-split">
+        <div className="ud-form">
           <BotTrap value={trap} onChange={setTrap} />
 
-          <div className="checkout-grid-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            <div>
-              <label style={labelStyle}>First name</label>
-              <input type="text" name="firstName" required style={inputStyle} />
+          <div className="ud-form-head">
+            <span>(01) Your details</span>
+          </div>
+          <div className="ud-row-2">
+            <div className="ud-field">
+              <label htmlFor="po-first">First name</label>
+              <input id="po-first" type="text" name="firstName" autoComplete="given-name" required className="ud-input" />
             </div>
-            <div>
-              <label style={labelStyle}>Last name</label>
-              <input type="text" name="lastName" required style={inputStyle} />
+            <div className="ud-field">
+              <label htmlFor="po-last">Last name</label>
+              <input id="po-last" type="text" name="lastName" autoComplete="family-name" required className="ud-input" />
             </div>
           </div>
-
-          <div>
-            <label style={labelStyle}>Email</label>
-            <input type="email" name="email" required style={inputStyle} placeholder="you@email.com" />
-          </div>
-
-          <div>
-            <label style={labelStyle}>Phone</label>
-            <input type="tel" name="phone" required style={inputStyle} placeholder="+94 7X XXX XXXX" />
-          </div>
-
-          <div
-            style={{
-              fontSize: 13,
-              fontWeight: 500,
-              letterSpacing: "0.02em",
-              marginTop: 16,
-              marginBottom: 4,
-            }}
-          >
-            Shipping address
-          </div>
-
-          <div>
-            <label style={labelStyle}>Address</label>
-            <input type="text" name="address" required style={inputStyle} />
-          </div>
-
-          <div className="checkout-grid-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            <div>
-              <label style={labelStyle}>City</label>
-              <input type="text" name="city" required style={inputStyle} />
+          <div className="ud-row-2">
+            <div className="ud-field">
+              <label htmlFor="po-email">Email</label>
+              <input id="po-email" type="email" name="email" autoComplete="email" required className="ud-input" placeholder="you@email.com" />
             </div>
-            <div>
-              <label style={labelStyle}>Postal code</label>
-              <input type="text" name="postalCode" required style={inputStyle} />
+            <div className="ud-field">
+              <label htmlFor="po-phone">Phone</label>
+              <input
+                id="po-phone"
+                type="tel"
+                name="phone"
+                autoComplete="tel"
+                inputMode="tel"
+                required
+                className="ud-input"
+                placeholder="07X XXX XXXX"
+                aria-describedby="po-phone-note"
+              />
+              <span id="po-phone-note" className="ud-field-note">
+                We&apos;ll call this number to confirm your order and arrange delivery.
+              </span>
             </div>
           </div>
 
-          {/* Payment note */}
-          <div
-            style={{
-              marginTop: 8,
-              padding: "16px 0",
-              borderTop: "1px solid var(--border)",
-              borderBottom: "1px solid var(--border)",
-              fontSize: 12,
-              color: "var(--text-muted)",
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-            }}
-          >
-            <span
-              style={{
-                width: 18,
-                height: 18,
-                borderRadius: "50%",
-                border: "1.5px solid var(--text)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
-              <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--text)" }} />
-            </span>
-            Cash on delivery — {formatPrice(product.price)}
+          <div className="ud-form-head">
+            <span>(02) Delivery address</span>
+          </div>
+          <div className="ud-field">
+            <label htmlFor="po-address">Address</label>
+            <input id="po-address" type="text" name="address" autoComplete="street-address" required className="ud-input" />
+          </div>
+          <div className="ud-row-2">
+            <div className="ud-field">
+              <label htmlFor="po-city">City</label>
+              <input id="po-city" type="text" name="city" autoComplete="address-level2" required className="ud-input" />
+            </div>
+            <div className="ud-field">
+              <label htmlFor="po-postal">Postal code</label>
+              <input id="po-postal" type="text" name="postalCode" autoComplete="postal-code" required className="ud-input" />
+            </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            style={{
-              width: "100%",
-              height: 48,
-              border: 0,
-              borderRadius: 6,
-              background: submitting ? "var(--text-muted)" : "var(--btn-bg)",
-              color: "var(--btn-text)",
-              font: "500 13px 'IBM Plex Mono', monospace",
-              letterSpacing: "0.04em",
-              cursor: submitting ? "default" : "pointer",
-              marginTop: 8,
-              transition: "background 0.15s",
-            }}
-          >
-            {submitting ? "Placing preorder..." : "CONFIRM PREORDER"}
-          </button>
+          <div className="ud-form-head">
+            <span>(03) Payment</span>
+          </div>
+          <div className="ud-choice">Cash on delivery — {formatPrice(product.price)}</div>
+          <p className="ud-field-note" style={{ marginTop: 10 }}>
+            Pay the courier in cash when your order arrives. {DELIVERY_NOTE}. {DELIVERY_ELSEWHERE}
+          </p>
+        </div>
 
-          {error && (
-            <div role="alert" style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center" }}>
-              {error}
+        <aside className="ud-sticky">
+          <div className="ud-summary">
+            <div style={{ display: "grid", gridTemplateColumns: "112px 1fr", gap: 18 }}>
+              <div className="ud-line-media" style={{ width: 112 }}>
+                <Image src={image.src} alt={image.alt} fill sizes="112px" />
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                {code && <span className="ud-label">{code}</span>}
+                <span className="ud-display" style={{ fontSize: 22 }}>{titleCase(shortName)}</span>
+                {color && <span className="ud-label ud-label-ink" style={{ marginTop: 6 }}>Colour — {color}</span>}
+                <span className="ud-label ud-label-ink">Size — {size}</span>
+                <Link href={back} className="ud-link ud-link-muted" style={{ marginTop: 8, alignSelf: "flex-start" }}>
+                  Change
+                </Link>
+              </div>
             </div>
-          )}
-        </form>
-      </main>
-
-      <Footer />
-    </div>
+            <div className="ud-summary-row" style={{ marginTop: 18, color: "var(--muted)" }}>
+              <span>Delivery in Colombo &amp; suburbs</span>
+              <span>Free</span>
+            </div>
+            <div className="ud-summary-row ud-summary-total">
+              <span>Total</span>
+              <span>{formatPrice(product.price)}</span>
+            </div>
+            {product.preorderNote && <div className="ud-label" style={{ marginTop: 10 }}>{product.preorderNote}</div>}
+            <div className="ud-label" style={{ marginTop: 6 }}>Cash on delivery · All sales final</div>
+            <button type="submit" disabled={submitting} className="ud-btn ud-btn-block" style={{ marginTop: 20 }}>
+              {submitting ? "Placing pre-order…" : "Confirm pre-order"} {!submitting && <span className="ud-arrow">→</span>}
+            </button>
+            {error && (
+              <div role="alert" style={{ marginTop: 12, fontSize: 12, color: "var(--accent)" }}>
+                {error}
+              </div>
+            )}
+          </div>
+        </aside>
+      </form>
+    </PageShell>
   );
 }

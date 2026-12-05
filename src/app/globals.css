@@ -1,33 +1,61 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-/* Light theme — warm neutrals */
+/* One palette for every page: warm paper, near-black ink and the burgundy from the
+   tee as the single accent. The older names (--text, --btn-bg…) point at the same
+   values so every page draws from it. */
 :root {
-  --bg: #f7f4ee;
-  --text: #1f1b16;
+  /* The site's type: Helvetica Neue on Apple devices, Arial everywhere else */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Headlines: the same type, larger */
+  --display: var(--font-sans);
+
+  --ink: #12100e;
+  --paper: #ffffff;
+  --stone: #eceae6;
+  --line: rgba(18, 16, 14, 0.14);
+  --muted: #6f675d;
+  --accent: #5a1520;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Height of the sticky header; things that sit under it use this */
+  --header-h: 76px;
+
+  --bg: var(--paper);
+  --text: var(--ink);
   --text-secondary: #5e554a;
-  --text-muted: #7b7266;
-  --border: rgba(31, 27, 22, 0.08);
-  --border-light: rgba(31, 27, 22, 0.14);
+  --text-muted: var(--muted);
+  --border: rgba(18, 16, 14, 0.08);
+  --border-light: var(--line);
   --dot-inactive: #cfc8bb;
-  --btn-bg: #1f1b16;
-  --btn-text: #f7f4ee;
-  --modal-bg: #fdfbf7;
-  --overlay: rgba(18, 17, 15, 0.5);
-  --link: #7b7266;
-  --link-hover: #1f1b16;
-  --surface-raised: #efe9df;
+  --btn-bg: var(--ink);
+  --btn-text: var(--paper);
+  --modal-bg: var(--paper);
+  --overlay: rgba(18, 16, 14, 0.55);
+  --link: var(--muted);
+  --link-hover: var(--ink);
+  --surface-raised: var(--stone);
   --silhouette: brightness(0) opacity(0.8);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -289,7 +317,7 @@ a:hover {
   padding: 12px 18px 12px 12px;
   box-sizing: border-box;
   border: 1px solid var(--border-light);
-  border-radius: 12px;
+  border-radius: 0;
   background: rgba(253, 251, 247, 0.62);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
@@ -314,7 +342,7 @@ a.lt-row:active {
   flex: none;
   width: 40px;
   height: 40px;
-  border-radius: 9px;
+  border-radius: 0;
   display: grid;
   place-items: center;
   background: var(--surface-raised);
@@ -359,7 +387,7 @@ a.lt-row:hover .lt-arrow {
 .lt-socials a {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 0;
   display: grid;
   place-items: center;
   border: 1px solid var(--border-light);
@@ -382,7 +410,7 @@ a.lt-row:hover .lt-arrow {
   width: 100%;
   box-sizing: border-box;
   padding: 20px;
-  border-radius: 14px;
+  border-radius: 0;
   background: var(--btn-bg);
   color: var(--btn-text);
   box-shadow: 0 18px 40px -22px rgba(31, 27, 22, 0.6);
@@ -400,33 +428,35 @@ a.lt-row:hover .lt-arrow {
   min-width: 0;
   height: 44px;
   padding: 0 14px;
-  border: 1px solid rgba(247, 244, 238, 0.22);
-  border-radius: 8px;
-  background: rgba(247, 244, 238, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.06);
   color: var(--btn-text);
-  font: 400 13px "IBM Plex Mono", monospace;
+  font: 400 13px var(--font-sans);
   transition: border-color 0.2s, background 0.2s;
 }
 
 .lt-form input::placeholder {
-  color: rgba(247, 244, 238, 0.45);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .lt-form input:focus {
   outline: none;
-  border-color: rgba(247, 244, 238, 0.6);
-  background: rgba(247, 244, 238, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .lt-form button {
   flex: none;
   height: 44px;
   padding: 0 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   border: 0;
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--bg);
   color: var(--text);
-  font: 500 13px "IBM Plex Mono", monospace;
+  font: 500 13px var(--font-sans);
   letter-spacing: 0.02em;
   cursor: pointer;
   transition: opacity 0.15s, transform 0.15s;
@@ -452,8 +482,8 @@ a.lt-row:hover .lt-arrow {
 .lt-done {
   margin-top: 16px;
   padding: 12px 14px;
-  border-radius: 8px;
-  background: rgba(247, 244, 238, 0.08);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.08);
   font-size: 12px;
   color: var(--btn-text);
 }
@@ -473,5 +503,636 @@ a.lt-row:hover .lt-arrow {
   a.lt-row:hover .lt-arrow,
   .lt-socials a:hover {
     transform: none;
+  }
+}
+
+/* Visually hidden, still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Skip link: hidden until focused with the keyboard */
+.sr-skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 12px;
+}
+
+.sr-skip:focus {
+  top: 12px;
+  color: var(--bg);
+}
+
+/* ---------- Shared building blocks (every page) ---------- */
+
+/* Wide black italic for headlines, after the "undefined dept" wordmark */
+/* Big text everywhere: plain Helvetica / Arial, upright, regular weight, sentence case */
+.ud-display {
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+/* Small uppercase label */
+.ud-label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ud-label-ink {
+  color: var(--ink);
+}
+
+/* Square black button; burgundy wipes up on hover */
+.ud-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 12px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ud-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease);
+}
+
+.ud-btn:hover {
+  color: var(--paper);
+}
+
+.ud-btn:hover::before {
+  transform: translateY(0);
+}
+
+.ud-btn:active {
+  transform: scale(0.99);
+}
+
+.ud-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.ud-btn:disabled::before {
+  transform: translateY(101%);
+}
+
+.ud-btn-block {
+  display: flex;
+  width: 100%;
+}
+
+/* Outlined version for the second choice next to a .ud-btn */
+.ud-btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.ud-arrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease);
+}
+
+.ud-btn:hover .ud-arrow,
+.ud-link:hover .ud-arrow {
+  transform: translateX(4px);
+}
+
+/* Small underlined uppercase text link */
+.ud-link {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--ink);
+  font: 500 11px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ud-link:hover {
+  color: var(--accent);
+}
+
+.ud-link-muted {
+  color: var(--muted);
+}
+
+/* Form fields: uppercase label above a square input */
+.ud-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ud-field > label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* A short hint under a field */
+.ud-field-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.ud-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 400 14px var(--font-sans);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+textarea.ud-input {
+  height: auto;
+  padding: 14px;
+  resize: vertical;
+}
+
+.ud-input:hover {
+  border-color: rgba(18, 16, 14, 0.3);
+}
+
+.ud-input:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.ud-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ud-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* A numbered heading over a group of fields: "(01) Your details" */
+.ud-form-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ud-form-head:first-child {
+  margin-top: 0;
+}
+
+/* Thin bar with a label left and a note right, between sections */
+.ud-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px clamp(16px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Horizontal padding every page body shares */
+.ud-wrap {
+  padding-left: clamp(16px, 3vw, 40px);
+  padding-right: clamp(16px, 3vw, 40px);
+}
+
+/* Main column + side column (bag, checkout, pre-order) */
+.ud-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  padding-top: clamp(32px, 4vw, 56px);
+  padding-bottom: clamp(56px, 8vw, 112px);
+}
+
+.ud-sticky {
+  position: sticky;
+  top: 88px;
+}
+
+/* Summary box: order lines and total */
+.ud-summary {
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+
+.ud-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ud-summary-total {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* The selected option, like "Cash on delivery" */
+.ud-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--ink);
+  font-size: 13px;
+}
+
+.ud-choice::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--ink), inset 0 0 0 4px var(--paper), inset 0 0 0 8px var(--ink);
+  flex: none;
+}
+
+/* Long reading text (legal pages, notes) */
+.ud-prose {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 680px;
+}
+
+.ud-prose p {
+  margin: 0 0 16px;
+}
+
+.ud-prose a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.ud-prose a:hover {
+  border-color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .ud-split {
+    grid-template-columns: 1fr;
+  }
+
+  .ud-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .ud-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ud-btn::before,
+  .ud-arrow {
+    transition: none;
+  }
+}
+
+/* ---------- Shop grid ---------- */
+
+.ud-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), 1fr);
+  gap: 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ud-card {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+.ud-card:hover {
+  color: var(--ink);
+}
+
+.ud-card-media {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background: var(--stone);
+  overflow: hidden;
+}
+
+.ud-card-media img {
+  object-fit: cover;
+}
+
+.ud-card-tag {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ud-card-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.ud-card-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px clamp(16px, 2vw, 24px) 28px;
+}
+
+.ud-card-name {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ud-card-price {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1100px) {
+  .ud-grid {
+    grid-template-columns: repeat(min(var(--cols, 3), 2), 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .ud-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Info pages (help, legal) ---------- */
+
+.ud-info {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) 3fr;
+  gap: clamp(32px, 5vw, 80px);
+  padding-top: clamp(32px, 4vw, 56px);
+  padding-bottom: clamp(64px, 9vw, 128px);
+}
+
+.ud-info-nav ul {
+  position: sticky;
+  top: 88px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ud-info-nav a {
+  color: var(--muted);
+}
+
+.ud-info-nav a:hover,
+.ud-info-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.ud-info-nav a[aria-current="page"] {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2px;
+}
+
+.ud-info-section {
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ud-info-section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ud-info-section h2 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ud-info-section p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .ud-info {
+    grid-template-columns: 1fr;
+  }
+
+  .ud-info-nav ul {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+}
+
+/* ---------- Order lines (bag, checkout, pre-order) ---------- */
+
+.ud-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.ud-line {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.ud-line-media {
+  position: relative;
+  display: block;
+  width: 96px;
+  aspect-ratio: 2 / 3;
+  background: var(--stone);
+  overflow: hidden;
+}
+
+.ud-line-media img {
+  object-fit: cover;
+}
+
+.ud-line-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ud-line-name {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.ud-line-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.ud-line-price {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ud-qty {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  width: max-content;
+  border: 1px solid var(--line);
+}
+
+.ud-qty button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 16px var(--font-sans);
+  cursor: pointer;
+}
+
+.ud-qty button:hover {
+  background: var(--stone);
+}
+
+.ud-qty span {
+  min-width: 28px;
+  text-align: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .ud-line {
+    grid-template-columns: 72px 1fr;
+  }
+
+  .ud-line-media {
+    width: 72px;
+  }
+
+  .ud-line-end {
+    grid-column: 2;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* Label / value pairs, e.g. an order's details */
+.ud-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  margin: 24px 0 0;
+}
+
+.ud-facts dt {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ud-facts dd {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-h: 68px;
   }
 }

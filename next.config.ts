@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
     return ["colomboclothing.com", "www.colomboclothing.com"].map((host) => ({
       source: "/:path*",
       has: [{ type: "host" as const, value: host }],
-      destination: "https://www.undefineddept.com/:path*",
+      destination: "https://undefineddept.com/:path*",
       permanent: true,
     }));
   },

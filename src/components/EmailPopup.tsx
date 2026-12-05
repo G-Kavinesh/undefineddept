@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { addSubscriber, type SignupResult } from "@/lib/subscribers";
 import { BotTrap, SignupError } from "@/components/SignupFields";
 import { COMING_SOON } from "@/lib/site";
+import { PRELOADER_DONE, preloaderActive } from "@/components/site/PreloaderRunner";
 
 const STORAGE_KEY = "colombo-email-popup";
 const DELAY_MS = 4000;
@@ -25,8 +26,15 @@ export default function EmailPopup() {
       if (dismissed) return;
     } catch {}
 
-    const timer = setTimeout(() => setVisible(true), DELAY_MS);
-    return () => clearTimeout(timer);
+    // Count the delay from when the preloader has cleared, if it is showing
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => (timer = setTimeout(() => setVisible(true), DELAY_MS));
+    if (preloaderActive()) window.addEventListener(PRELOADER_DONE, start, { once: true });
+    else start();
+    return () => {
+      window.removeEventListener(PRELOADER_DONE, start);
+      clearTimeout(timer);
+    };
   }, []);
 
   const close = () => {
@@ -94,7 +102,6 @@ export default function EmailPopup() {
           maxWidth: 400,
           background: "var(--modal-bg)",
           border: "1px solid var(--border-light)",
-          borderRadius: 12,
           padding: "44px 32px",
           display: "flex",
           flexDirection: "column",
@@ -123,7 +130,7 @@ export default function EmailPopup() {
             justifyContent: "center",
             color: "var(--text-muted)",
             fontSize: 16,
-            font: "400 16px 'IBM Plex Mono', monospace",
+            font: "400 16px var(--font-sans)",
           }}
         >
           ✕
@@ -149,31 +156,15 @@ export default function EmailPopup() {
                 lineHeight: 1.6,
               }}
             >
-              We&apos;ll let you know when new pieces drop.
+              We&apos;ll keep you posted by email.
             </div>
           </>
         ) : (
           <>
-            <div
-              style={{
-                fontSize: 11,
-                letterSpacing: "0.04em",
-                color: "var(--text-muted)",
-                marginBottom: 12,
-              }}
-            >
-              UDFDPT.
-            </div>
-            <div
-              style={{
-                fontSize: 18,
-                fontWeight: 500,
-                color: "var(--text)",
-                lineHeight: 1.4,
-              }}
-            >
-              Drops, restocks, nothing else
-            </div>
+            <div className="ud-label">UDFDPT.</div>
+            <h2 className="ud-display" style={{ margin: "14px 0 0", fontSize: 26, lineHeight: 1.1 }}>
+              Get updates by email
+            </h2>
             <p
               style={{
                 marginTop: 16,
@@ -183,7 +174,7 @@ export default function EmailPopup() {
                 color: "var(--text-muted)",
               }}
             >
-              One email per drop. Unsubscribe anytime.
+              No spam. Unsubscribe anytime.
             </p>
 
             <form
@@ -205,35 +196,18 @@ export default function EmailPopup() {
                 required
                 style={{
                   width: "100%",
-                  height: 44,
+                  height: 50,
                   padding: "0 12px",
                   border: "1px solid var(--border-light)",
-                  borderRadius: 6,
                   background: "transparent",
-                  font: "400 13px 'IBM Plex Mono', monospace",
+                  font: "400 13px var(--font-sans)",
                   color: "var(--text)",
                   boxSizing: "border-box",
                   textAlign: "center",
                 }}
               />
-              <button
-                type="submit"
-                disabled={sending}
-                style={{
-                  width: "100%",
-                  height: 44,
-                  border: 0,
-                  borderRadius: 6,
-                  background: "var(--btn-bg)",
-                  color: "var(--btn-text)",
-                  font: "500 13px 'IBM Plex Mono', monospace",
-                  letterSpacing: "0.04em",
-                  cursor: sending ? "wait" : "pointer",
-                  opacity: sending ? 0.6 : 1,
-                  transition: "opacity 0.15s",
-                }}
-              >
-                {sending ? "Sending..." : "JOIN THE LIST"}
+              <button type="submit" disabled={sending} className="ud-btn ud-btn-block">
+                {sending ? "Joining…" : "Join"} {!sending && <span className="ud-arrow">→</span>}
               </button>
               {failure && (
                 <SignupError error={failure.error} suggestion={failure.suggestion} onUseSuggestion={applySuggestion} onKeep={() => submit(email, true)} />
@@ -249,7 +223,7 @@ export default function EmailPopup() {
                 cursor: "pointer",
                 fontSize: 12,
                 color: "var(--text-muted)",
-                font: "400 12px 'IBM Plex Mono', monospace",
+                font: "400 12px var(--font-sans)",
               }}
             >
               No thanks

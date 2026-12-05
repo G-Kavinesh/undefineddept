@@ -1,0 +1,457 @@
+/* A product's own page, in three columns: what it is on the left, one big picture
+   in the middle, the choices on the right. Stacks on small screens: picture, name,
+   choices, details. */
+
+.product {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 1.35fr) minmax(300px, 1fr);
+  grid-template-areas: "info gallery buy";
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Left: what it is ---------- */
+
+.info {
+  grid-area: info;
+  align-self: center;
+  padding: 48px clamp(20px, 3vw, 48px);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.crumbs a {
+  color: inherit;
+}
+
+.crumbs a:hover {
+  color: var(--ink);
+}
+
+.crumbs [aria-current] {
+  color: var(--ink);
+}
+
+.productName {
+  margin: 28px 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.2vw, 34px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.price {
+  margin-top: 10px;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+.fitLabel {
+  margin-top: 28px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Open/close rows: a word and a plus, no rules between them */
+.details {
+  margin-top: 36px;
+}
+
+.details summary,
+.detailsRow {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+.details summary::after,
+.detailsRow::after {
+  content: "+";
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.3s var(--ease);
+}
+
+.details details[open] summary::after {
+  content: "–";
+}
+
+.detailsRow {
+  display: flex;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  color: inherit;
+}
+
+.details p,
+.details ul {
+  margin: 4px 0 16px;
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.details ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.details p a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.details li::before {
+  content: "— ";
+}
+
+/* ---------- Middle: the picture ---------- */
+
+.gallery {
+  grid-area: gallery;
+  position: relative;
+  height: calc(100svh - var(--header-h));
+  min-height: 560px;
+  max-height: 1000px;
+  background: #f5f5f5; /* the mockups' own background */
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.stage img {
+  object-fit: contain;
+}
+
+/* A photograph fills the frame instead of sitting on the grey, kept to the top so
+   the head stays in view */
+.stage img.photo,
+.thumb img.photo {
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+/* Thumbnails in a row along the bottom left of the picture */
+.thumbs {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.thumb {
+  position: relative;
+  width: 64px;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 1px solid transparent;
+  background: #f5f5f5;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.thumb img {
+  object-fit: contain;
+}
+
+/* Not faded: a faded black tee would read as a grey one */
+.thumb:hover {
+  border-color: var(--line);
+}
+
+.thumb[aria-pressed="true"] {
+  border-color: var(--ink);
+}
+
+/* ---------- Right: the choices ---------- */
+
+.buyPanel {
+  grid-area: buy;
+  align-self: center;
+  padding: 48px clamp(20px, 3vw, 48px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* First drop line: small caps with the accent dot, above the choices */
+.drop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 32px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.drop::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.option + .option {
+  margin-top: 36px;
+}
+
+.optionHead {
+  display: flex;
+  gap: 28px;
+  align-items: baseline;
+  font-size: 15px;
+}
+
+.optionValue {
+  color: var(--ink);
+}
+
+.optionHead > span:first-child {
+  color: var(--ink);
+}
+
+.colours {
+  display: flex;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+/* A colour is its own back view, underlined when it's the one picked */
+.colour {
+  position: relative;
+  width: 76px;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: #f5f5f5;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.colour img {
+  object-fit: contain;
+}
+
+.colour:hover {
+  border-bottom-color: var(--line);
+}
+
+.colour[aria-pressed="true"] {
+  border-bottom-color: var(--ink);
+}
+
+/* Sizes as square-cornered boxes; the picked one fills black */
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.size {
+  min-width: 56px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  font: 400 15px var(--font-sans);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.size:hover {
+  border-color: var(--ink);
+}
+
+.size[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.fitNote {
+  margin: 40px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dispatch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dispatch::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* The button carries the price on its right */
+.buy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  width: 100%;
+  height: 56px;
+  padding: 0 24px;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 15px var(--font-sans);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.buy span:last-child {
+  font-weight: 700;
+}
+
+.buy:hover {
+  opacity: 0.88;
+}
+
+.buy:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.status {
+  min-height: 18px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.addedLink {
+  margin-left: 8px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.facts {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- Small screens: picture, name, choices, details ---------- */
+
+@media (max-width: 900px) {
+  .product {
+    grid-template-columns: 1fr;
+    grid-template-areas: "gallery" "head" "buy" "details";
+  }
+
+  /* The left column's two parts take their own places in the stack */
+  .info {
+    display: contents;
+  }
+
+  .head {
+    grid-area: head;
+    padding: 28px 16px 0;
+  }
+
+  .details {
+    grid-area: details;
+    margin: 0;
+    padding: 8px 16px 40px;
+  }
+
+  .productName {
+    margin-top: 16px;
+  }
+
+  .fitLabel {
+    margin-top: 18px;
+  }
+
+  .gallery {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+  }
+
+  .thumbs {
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .thumb {
+    width: 52px;
+  }
+
+  .buyPanel {
+    padding: 28px 16px 24px;
+  }
+
+  .fitNote {
+    margin-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .details summary::after {
+    transition: none;
+  }
+}

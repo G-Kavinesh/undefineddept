@@ -1,109 +1,39 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import PageShell, { PageHead } from "@/components/site/PageShell";
+
+// A reference made once per visit to this page, in the browser (cleared on leaving,
+// so the next order gets a new one)
+let reference = "";
+const getReference = () => (reference ||= `CLB-${Date.now().toString(36).toUpperCase()}`);
+const noSubscribe = () => () => {};
 
 export default function SuccessPage() {
-  const [orderNumber, setOrderNumber] = useState("");
-
-  useEffect(() => {
-    setOrderNumber(`CLB-${Date.now().toString(36).toUpperCase()}`);
-  }, []);
+  const orderNumber = useSyncExternalStore(noSubscribe, getReference, () => "");
+  useEffect(() => () => void (reference = ""), []);
 
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      <Header />
-
-      <main
-        style={{
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "48px 20px",
-          textAlign: "center",
-        }}
-      >
-        <div
-          style={{
-            width: 52,
-            height: 52,
-            borderRadius: "50%",
-            border: "2px solid var(--text)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            marginBottom: 32,
-          }}
-        >
-          <span
-            style={{
-              display: "block",
-              width: 12,
-              height: 22,
-              borderRight: "2px solid var(--text)",
-              borderBottom: "2px solid var(--text)",
-              transform: "rotate(45deg) translate(-2px, -2px)",
-            }}
-          />
+    <PageShell>
+      <PageHead
+        label="(Confirmed)"
+        title="Order confirmed"
+        intro="Thank you for your order. We'll send you a confirmation email with tracking details once your items have shipped."
+      />
+      <div className="ud-wrap" style={{ paddingTop: 40, paddingBottom: 112, maxWidth: 560 }}>
+        <div className="ud-summary">
+          <div className="ud-label">Order number</div>
+          <div className="ud-display" style={{ fontSize: "clamp(24px, 3vw, 34px)", marginTop: 10, fontVariantNumeric: "tabular-nums" }}>
+            {orderNumber || "—"}
+          </div>
         </div>
-
-        <h1
-          style={{
-            margin: 0,
-            fontSize: 18,
-            fontWeight: 500,
-            letterSpacing: "0.02em",
-          }}
-        >
-          Order confirmed
-        </h1>
-
-        <div
-          style={{
-            marginTop: 12,
-            fontSize: 12,
-            letterSpacing: "0.04em",
-            color: "var(--text-muted)",
-            fontVariantNumeric: "tabular-nums",
-          }}
-        >
-          Order #{orderNumber}
+        <div style={{ marginTop: 24 }}>
+          <Link href="/shop" className="ud-btn">
+            Continue shopping <span className="ud-arrow">→</span>
+          </Link>
         </div>
-
-        <p
-          style={{
-            marginTop: 24,
-            maxWidth: 400,
-            fontSize: 13,
-            lineHeight: 1.7,
-            color: "var(--text-muted)",
-          }}
-        >
-          Thank you for your order. We&apos;ll send you a confirmation email with tracking
-          details once your items have shipped.
-        </p>
-
-        <Link
-          href="/"
-          style={{
-            marginTop: 36,
-            fontSize: 13,
-            fontWeight: 500,
-            letterSpacing: "0.02em",
-            color: "var(--text)",
-            borderBottom: "1px solid var(--text)",
-            paddingBottom: 2,
-          }}
-        >
-          Continue shopping
-        </Link>
-      </main>
-
-      <Footer />
-    </div>
+      </div>
+    </PageShell>
   );
 }

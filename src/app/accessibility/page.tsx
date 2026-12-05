@@ -22,7 +22,7 @@ export default function AccessibilityPage() {
       </p>
       <p style={{ margin: 0 }}>
         If you encounter any accessibility barriers or have suggestions for improvement,
-        please contact us at hello@colomboclothing.com. We take all feedback seriously and
+        please contact us at hello@undefineddept.com. We take all feedback seriously and
         will do our best to accommodate your needs.
       </p>
     </InfoPage>

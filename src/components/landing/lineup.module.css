@@ -1,0 +1,82 @@
+/* The home page's shop: just the tees, side by side on the mockups' grey. */
+
+/* One column per colour. Each tee is capped in width, so a short row sits in
+   the middle instead of stretching. */
+.rail {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 620px));
+  justify-content: center;
+  gap: 2px;
+  scroll-margin-top: var(--header-h);
+}
+
+.tee {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+.media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  background: #f5f5f5; /* the mockups' own background, so the edges disappear */
+  overflow: hidden;
+}
+
+.media img {
+  object-fit: contain;
+}
+
+/* Colour, then the name in grey, centred under each tee */
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 12px 28px;
+  text-align: center;
+}
+
+.colour {
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+.name {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tee:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: -1px;
+}
+
+/* Phones: the row scrolls sideways, a tee and a bit at a time */
+@media (max-width: 640px) {
+  .rail {
+    display: flex;
+    justify-content: flex-start; /* centred, the first tee would sit out of reach */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    padding: 0 16px;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tee {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+
+  /* Only one tee: full width, nothing to scroll */
+  .tee:only-child {
+    flex-basis: 100%;
+  }
+}

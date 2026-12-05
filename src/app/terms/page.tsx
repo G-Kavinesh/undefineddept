@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import InfoPage from "@/components/InfoPage";
+import InfoPage, { InfoSection as Section } from "@/components/InfoPage";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "The terms that apply to orders, pricing, shipping and returns at Undefined Department.",
+  description: "The terms that apply to orders, pricing, delivery, payment and returns at Undefined Department.",
   alternates: { canonical: "/terms" },
 };
 
@@ -19,14 +19,18 @@ export default function TermsPage() {
         at any time. Once an order is confirmed, the price at the time of purchase applies.
         Orders are subject to availability.
       </Section>
-      <Section title="3. Shipping">
-        We ship island-wide within Sri Lanka. Standard delivery takes 3–5 business days.
-        Free shipping on all orders. International shipping is not currently available.
+      <Section title="3. Delivery & payment">
+        Delivery is free anywhere in Colombo and its suburbs. For other parts of Sri Lanka,
+        we&apos;ll confirm delivery when we call about your order. Payment is cash on delivery:
+        you pay the courier when your order arrives. We confirm every order by phone or email
+        before it ships. Delivery takes 3–5 business days once an order ships; pre-orders ship
+        when they are ready, as shown on the product page. We don&apos;t ship outside Sri Lanka
+        at the moment.
       </Section>
-      <Section title="4. Returns & exchanges">
-        We accept returns and exchanges within 14 days of delivery. Items must be unworn,
-        unwashed, and in original packaging. Contact us at hello@colomboclothing.com to
-        initiate a return.
+      <Section title="4. Returns">
+        All sales are final: we don&apos;t accept returns or exchanges, so please check the size
+        guide before you order. If your item arrives faulty or isn&apos;t what you ordered, contact
+        us at hello@undefineddept.com and we&apos;ll sort it out.
       </Section>
       <Section title="5. Intellectual property">
         All content on this site — including logos, images, and copy — is the property of
@@ -37,23 +41,5 @@ export default function TermsPage() {
         the use of this site or our products, to the maximum extent permitted by law.
       </Section>
     </InfoPage>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div style={{ marginBottom: 28 }}>
-      <h2
-        style={{
-          fontSize: 13,
-          fontWeight: 500,
-          color: "var(--text)",
-          margin: "0 0 8px",
-        }}
-      >
-        {title}
-      </h2>
-      <p style={{ margin: 0 }}>{children}</p>
-    </div>
   );
 }

@@ -14,6 +14,13 @@ type ProductContextType = {
 
 const ProductContext = createContext<ProductContextType | null>(null);
 
+// The fields the admin dashboard edits; everything else comes from lib/product-data
+const EDITABLE = ["name", "price", "category", "description", "sizes", "preorder", "preorderNote"] as const;
+
+function pickEditable(p: Partial<Product>): Partial<Product> {
+  return Object.fromEntries(EDITABLE.filter((k) => k in p).map((k) => [k, p[k]]));
+}
+
 // Renamed when the product line-up changes: browsers save the whole list here, and
 // an old saved list would bring removed products back as admin-added extras.
 const STORAGE_KEY = "udfdpt-products";
@@ -35,10 +42,12 @@ export function ProductProvider({
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored) as Product[];
-        // Merge: use stored data but ensure default products exist
+        // Merge: a saved copy keeps only what the admin can edit. Photos and
+        // colours always come from the code, so a browser that saved an older
+        // line-up still shows the current one.
         const merged = defaultProducts.map((dp) => {
           const override = parsed.find((p) => p.slug === dp.slug);
-          return override || dp;
+          return override ? { ...dp, ...pickEditable(override) } : dp;
         });
         // Add any extra products that were added via admin
         const extras = parsed.filter(

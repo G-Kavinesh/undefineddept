@@ -3,27 +3,6 @@
 import { useState, FormEvent } from "react";
 import InfoPage from "@/components/InfoPage";
 
-const inputStyle: React.CSSProperties = {
-  width: "100%",
-  height: 44,
-  padding: "0 12px",
-  border: "1px solid var(--border-light)",
-  borderRadius: 6,
-  background: "transparent",
-  font: "400 13px 'IBM Plex Mono', monospace",
-  color: "var(--text)",
-  boxSizing: "border-box",
-};
-
-const labelStyle: React.CSSProperties = {
-  fontSize: 12,
-  fontWeight: 400,
-  letterSpacing: "0.02em",
-  color: "var(--text-muted)",
-  marginBottom: 6,
-  display: "block",
-};
-
 export default function OrderStatusPage() {
   const [searched, setSearched] = useState(false);
   const [orderNumber, setOrderNumber] = useState("");
@@ -34,27 +13,16 @@ export default function OrderStatusPage() {
   };
 
   return (
-    <InfoPage title="Order status">
-      <p style={{ marginTop: 0 }}>
-        Enter your order number and email to check the status of your order.
-      </p>
-
-      <form
-        onSubmit={handleSubmit}
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 16,
-          marginTop: 24,
-        }}
-      >
-        <div>
-          <label style={labelStyle}>Order number</label>
+    <InfoPage title="Order status" intro="Enter your order number and email to check the status of your order.">
+      <form onSubmit={handleSubmit} className="ud-form" style={{ maxWidth: 480 }}>
+        <div className="ud-field">
+          <label htmlFor="order-number">Order number</label>
           <input
+            id="order-number"
             type="text"
             name="orderNumber"
             required
-            style={inputStyle}
+            className="ud-input"
             placeholder="CLB-XXXXXXX"
             value={orderNumber}
             onChange={(e) => {
@@ -63,53 +31,18 @@ export default function OrderStatusPage() {
             }}
           />
         </div>
-        <div>
-          <label style={labelStyle}>Email</label>
-          <input
-            type="email"
-            name="email"
-            required
-            style={inputStyle}
-            placeholder="you@email.com"
-          />
+        <div className="ud-field">
+          <label htmlFor="order-email">Email</label>
+          <input id="order-email" type="email" name="email" autoComplete="email" required className="ud-input" placeholder="you@email.com" />
         </div>
-        <button
-          type="submit"
-          style={{
-            width: "100%",
-            height: 48,
-            border: 0,
-            borderRadius: 6,
-            background: "var(--btn-bg)",
-            color: "var(--btn-text)",
-            font: "500 13px 'IBM Plex Mono', monospace",
-            letterSpacing: "0.04em",
-            cursor: "pointer",
-            marginTop: 8,
-          }}
-        >
-          TRACK ORDER
+        <button type="submit" className="ud-btn ud-btn-block" style={{ marginTop: 6 }}>
+          Track order <span className="ud-arrow">→</span>
         </button>
       </form>
 
       {searched && (
-        <div
-          style={{
-            marginTop: 32,
-            padding: 24,
-            border: "1px solid var(--border-light)",
-            borderRadius: 8,
-          }}
-        >
-          <div
-            style={{
-              fontSize: 13,
-              fontWeight: 500,
-              color: "var(--text)",
-              marginBottom: 16,
-              fontVariantNumeric: "tabular-nums",
-            }}
-          >
+        <div className="ud-summary" style={{ marginTop: 32, maxWidth: 480 }}>
+          <div className="ud-label ud-label-ink" style={{ marginBottom: 18, fontVariantNumeric: "tabular-nums" }}>
             Order {orderNumber.toUpperCase()}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -119,15 +52,7 @@ export default function OrderStatusPage() {
             <StatusStep label="Shipped" active />
             <StatusStep label="Delivered" />
           </div>
-          <div
-            style={{
-              marginTop: 20,
-              fontSize: 12,
-              color: "var(--text-muted)",
-            }}
-          >
-            Estimated delivery: 3–5 business days
-          </div>
+          <div style={{ marginTop: 20, fontSize: 12, color: "var(--muted)" }}>Estimated delivery: 3–5 business days</div>
         </div>
       )}
     </InfoPage>

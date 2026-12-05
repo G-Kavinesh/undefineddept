@@ -1,50 +1,26 @@
 "use client";
 
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import PageShell, { PageHead } from "@/components/site/PageShell";
 import ProductCard from "@/components/ProductCard";
 import { useProducts } from "@/lib/product-context";
+import type { Product, ProductColor } from "@/lib/products";
 
+// Every piece, one tile per colour
 export default function Shop() {
   const { products } = useProducts();
+  const tiles = products.flatMap((p): { product: Product; color?: ProductColor }[] =>
+    p.colors?.length ? p.colors.map((c) => ({ product: p, color: c })) : [{ product: p, color: undefined }]
+  );
 
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      <Header />
-
-      <main
-        style={{
-          flex: 1,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "48px 20px",
-        }}
-      >
-        <div
-          style={{
-            width: "100%",
-            maxWidth: 1100,
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            alignItems: "center",
-            gap: "64px 48px",
-          }}
-        >
-          {products.map((product) => (
-            <div
-              key={product.slug}
-              className="shop-product-card"
-              style={{ width: 300 }}
-            >
-              <ProductCard product={product} />
-            </div>
-          ))}
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+    <PageShell>
+      <PageHead label="(Shop) All pieces" title="Shop" aside={`${tiles.length} ${tiles.length === 1 ? "piece" : "pieces"}`} />
+      {/* As many columns as tiles, up to three, so two pieces fill the width */}
+      <div className="ud-grid" style={{ "--cols": Math.min(tiles.length, 3) } as React.CSSProperties}>
+        {tiles.map(({ product, color }) => (
+          <ProductCard key={`${product.slug}-${color?.name ?? ""}`} product={product} color={color} />
+        ))}
+      </div>
+    </PageShell>
   );
 }

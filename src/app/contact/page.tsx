@@ -2,104 +2,89 @@
 
 import { useState, FormEvent } from "react";
 import InfoPage from "@/components/InfoPage";
+import { BotTrap } from "@/components/SignupFields";
+import { CONTACT_EMAIL } from "@/lib/socials";
 
-const inputStyle: React.CSSProperties = {
-  width: "100%",
-  height: 44,
-  padding: "0 12px",
-  border: "1px solid var(--border-light)",
-  borderRadius: 6,
-  background: "transparent",
-  font: "400 13px 'IBM Plex Mono', monospace",
-  color: "var(--text)",
-  boxSizing: "border-box",
-};
-
-const labelStyle: React.CSSProperties = {
-  fontSize: 12,
-  fontWeight: 400,
-  letterSpacing: "0.02em",
-  color: "var(--text-muted)",
-  marginBottom: 6,
-  display: "block",
-};
-
+// The form sends to the shop's inbox through /api/contact
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const [trap, setTrap] = useState("");
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
+    setSending(true);
+    setError("");
+    const data = new FormData(e.currentTarget);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          message: data.get("message"),
+          website: trap,
+        }),
+      });
+      const reply = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setSent(true);
+        return;
+      }
+      setError(reply.error ?? `Couldn't send your message. Please email us at ${CONTACT_EMAIL}.`);
+    } catch {
+      setError(`Couldn't send your message. Please email us at ${CONTACT_EMAIL}.`);
+    }
+    setSending(false);
   };
 
   return (
-    <InfoPage title="Contact">
-      <p style={{ marginTop: 0 }}>
-        Have a question about your order, sizing, or anything else? Drop us a message and
-        we&apos;ll get back to you within 24 hours.
+    <InfoPage
+      title="Contact"
+      intro={
+        <>
+          Have a question about your order, sizing, or anything else? Drop us a message and
+          we&apos;ll get back to you within 24 hours.
+        </>
+      }
+    >
+      <p>
+        <span className="ud-label ud-label-ink">Email</span>
+        <br />
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </p>
 
-      <div style={{ marginTop: 8, marginBottom: 32 }}>
-        <span style={{ fontWeight: 500, color: "var(--text)" }}>Email: </span>
-        hello@colomboclothing.com
-      </div>
-
       {sent ? (
-        <div
-          style={{
-            padding: "32px 0",
-            textAlign: "center",
-            fontSize: 13,
-            color: "var(--text)",
-            fontWeight: 500,
-          }}
-        >
+        <div className="ud-choice" role="status" style={{ marginTop: 32 }}>
           Message sent — we&apos;ll be in touch
         </div>
       ) : (
-        <form
-          onSubmit={handleSubmit}
-          style={{ display: "flex", flexDirection: "column", gap: 16 }}
-        >
-          <div>
-            <label style={labelStyle}>Name</label>
-            <input type="text" name="name" required style={inputStyle} />
+        <form onSubmit={handleSubmit} className="ud-form" style={{ marginTop: 32, maxWidth: 560 }}>
+          <BotTrap value={trap} onChange={setTrap} />
+          <div className="ud-row-2">
+            <div className="ud-field">
+              <label htmlFor="contact-name">Name</label>
+              <input id="contact-name" type="text" name="name" autoComplete="name" required className="ud-input" />
+            </div>
+            <div className="ud-field">
+              <label htmlFor="contact-email">Email</label>
+              <input id="contact-email" type="email" name="email" autoComplete="email" required className="ud-input" />
+            </div>
           </div>
-          <div>
-            <label style={labelStyle}>Email</label>
-            <input type="email" name="email" required style={inputStyle} />
+          <div className="ud-field">
+            <label htmlFor="contact-message">Message</label>
+            <textarea id="contact-message" name="message" required maxLength={4000} rows={6} className="ud-input" />
           </div>
-          <div>
-            <label style={labelStyle}>Message</label>
-            <textarea
-              name="message"
-              required
-              rows={5}
-              style={{
-                ...inputStyle,
-                height: "auto",
-                padding: "12px",
-                resize: "vertical",
-              }}
-            />
-          </div>
-          <button
-            type="submit"
-            style={{
-              width: "100%",
-              height: 48,
-              border: 0,
-              borderRadius: 6,
-              background: "var(--btn-bg)",
-              color: "var(--btn-text)",
-              font: "500 13px 'IBM Plex Mono', monospace",
-              letterSpacing: "0.04em",
-              cursor: "pointer",
-              marginTop: 8,
-            }}
-          >
-            SEND MESSAGE
+          <button type="submit" disabled={sending} className="ud-btn ud-btn-block" style={{ marginTop: 6 }}>
+            {sending ? "Sending…" : "Send message"} {!sending && <span className="ud-arrow">→</span>}
           </button>
+          {error && (
+            <div role="alert" style={{ fontSize: 12, color: "var(--accent)" }}>
+              {error}
+            </div>
+          )}
         </form>
       )}
     </InfoPage>
