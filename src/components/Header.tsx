@@ -10,16 +10,7 @@ import { instagramUrl, tiktokUrl } from "@/lib/socials";
 import { InstagramIcon, TikTokIcon } from "@/components/site/icons";
 import s from "@/components/site/site.module.css";
 
-const TICKER = [
-  "Pre-order now open",
-  "Undefined Tee 001",
-  "Made in Colombo, Sri Lanka",
-  "Free delivery in Colombo & suburbs",
-  "Cash on delivery",
-];
-
-// The top of every page: the moving announcement bar, then the header with the
-// chrome logo. On the home page (`overlay`) the header floats over the hero and
+// The top of every page: the header with the chrome logo. On the home page (`overlay`) the header floats over the hero and
 // only fills in once the page scrolls; everywhere else it's solid from the start.
 // On every page it turns black with light text once the page has scrolled.
 // With `hideLogoAtTop` the logo waits until then too, because the hero shows it.
@@ -60,18 +51,6 @@ export default function Header({
       <a href="#main" className="sr-skip">
         Skip to content
       </a>
-
-      <div className={s.bar} aria-label="Announcements">
-        <div className={s.barTrack}>
-          {[0, 1].map((copy) =>
-            [...TICKER, ...TICKER].map((t, i) => (
-              <span key={`${copy}-${i}`} aria-hidden={copy === 1 || i >= TICKER.length}>
-                {t}
-              </span>
-            ))
-          )}
-        </div>
-      </div>
 
       <header className={`${s.header} ${overlay ? s.overlay : ""} ${solid ? s.solid : ""} ${scrolled ? s.dark : ""}`}>
         <nav className={s.nav} aria-label="Main">

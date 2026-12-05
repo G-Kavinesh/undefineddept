@@ -1,41 +1,4 @@
-/* The frame every page shares: announcement bar, header, footer and page titles. */
-
-/* ---------- Announcement bar ---------- */
-
-.bar {
-  position: relative;
-  z-index: 31;
-  height: 34px;
-  overflow: hidden;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-}
-
-.barTrack {
-  display: inline-flex;
-  animation: ticker 38s linear infinite;
-}
-
-.barTrack span {
-  padding: 0 28px;
-}
-
-.barTrack span::after {
-  content: "✕";
-  margin-left: 56px;
-  font-size: 8px;
-  opacity: 0.5;
-  vertical-align: 1px;
-}
-
-@keyframes ticker {
-  to { transform: translateX(-50%); }
-}
+/* The frame every page shares: header, footer and page titles. */
 
 /* ---------- Header ---------- */
 
@@ -379,7 +342,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .barTrack,
   .bump {
     animation: none;
   }
