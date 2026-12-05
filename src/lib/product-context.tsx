@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from "react";
 import type { Product } from "./products";
 
 type ProductContextType = {
@@ -21,9 +21,11 @@ function pickEditable(p: Partial<Product>): Partial<Product> {
   return Object.fromEntries(EDITABLE.filter((k) => k in p).map((k) => [k, p[k]]));
 }
 
-// Renamed when the product line-up changes: browsers save the whole list here, and
-// an old saved list would bring removed products back as admin-added extras.
-const STORAGE_KEY = "udfdpt-products";
+// Where the admin's product edits are saved in their browser. Renamed when the line-up
+// changes, so copies saved under an old name are dropped: v1 was saved by every
+// visitor's browser and kept bringing back old sizes and names.
+const STORAGE_KEY = "udfdpt-products-v2";
+const OLD_STORAGE_KEYS = ["udfdpt-products"];
 
 // The server passes in the product list (from lib/product-data), so it only reaches
 // the browser on pages that actually render the shop.
@@ -36,9 +38,12 @@ export function ProductProvider({
 }) {
   const [products, setProducts] = useState<Product[]>(defaultProducts);
   const [loaded, setLoaded] = useState(false);
+  // Only an edit in the admin saves a copy; just visiting the shop never does
+  const edited = useRef(false);
 
   useEffect(() => {
     try {
+      OLD_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key));
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored) as Product[];
@@ -60,18 +65,20 @@ export function ProductProvider({
   }, [defaultProducts]);
 
   useEffect(() => {
-    if (loaded) {
+    if (loaded && edited.current) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
     }
   }, [products, loaded]);
 
   const updateProduct = useCallback((slug: string, updates: Partial<Product>) => {
+    edited.current = true;
     setProducts((prev) =>
       prev.map((p) => (p.slug === slug ? { ...p, ...updates } : p))
     );
   }, []);
 
   const addProduct = useCallback((product: Product) => {
+    edited.current = true;
     setProducts((prev) => {
       if (prev.some((p) => p.slug === product.slug)) return prev;
       return [...prev, product];
@@ -79,6 +86,7 @@ export function ProductProvider({
   }, []);
 
   const deleteProduct = useCallback((slug: string) => {
+    edited.current = true;
     setProducts((prev) => prev.filter((p) => p.slug !== slug));
   }, []);
 
@@ -88,6 +96,7 @@ export function ProductProvider({
   );
 
   const resetProducts = useCallback(() => {
+    edited.current = false;
     setProducts(defaultProducts);
     localStorage.removeItem(STORAGE_KEY);
   }, [defaultProducts]);

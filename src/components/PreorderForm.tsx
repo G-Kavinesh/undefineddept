@@ -36,6 +36,25 @@ export default function PreorderForm({ slug }: { slug: string }) {
     );
   }
 
+  // An old link can ask for a size that's no longer made: send them back to choose
+  if (!product.sizes.includes(size)) {
+    const productPage = `/shop/${product.slug}${color ? `?color=${encodeURIComponent(color)}` : ""}`;
+    return (
+      <PageShell>
+        <PageHead
+          label="(Pre-order)"
+          title="Choose a size"
+          intro={`This piece comes in ${product.sizes.join(", ")}. Pick your size on the product page to pre-order.`}
+        />
+        <div className="ud-wrap" style={{ paddingTop: 48, paddingBottom: 112 }}>
+          <Link href={productPage} className="ud-btn">
+            Choose a size <span className="ud-arrow">→</span>
+          </Link>
+        </div>
+      </PageShell>
+    );
+  }
+
   const image = imagesFor(product, color)[0];
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
