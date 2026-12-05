@@ -87,17 +87,6 @@ export default function ProductShowcase({
             <summary>Details</summary>
             <p>{product.description}</p>
           </details>
-          {isTee && (
-            <details>
-              <summary>Fit</summary>
-              <ul>
-                <li>Unisex: made to fit everyone</li>
-                <li>Boxy, cropped body</li>
-                <li>Dropped shoulders</li>
-                <li>Ribbed crew neck</li>
-              </ul>
-            </details>
-          )}
           <details>
             <summary>Delivery &amp; payment</summary>
             <p>
@@ -244,7 +233,7 @@ function usePiecesLeft(enabled: boolean) {
   return left;
 }
 
-// One picture at a time on the mockups' grey, with a column of thumbnails when there
+// One picture at a time on the mockups' grey, with a row of small thumbnails when there
 // is more than one view
 function Gallery({ images }: { images: ProductImage[] }) {
   const [index, setIndex] = useState(0);

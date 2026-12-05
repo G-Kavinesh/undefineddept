@@ -102,8 +102,7 @@
   color: inherit;
 }
 
-.details p,
-.details ul {
+.details p {
   margin: 4px 0 16px;
   max-width: 440px;
   font-size: 13px;
@@ -111,19 +110,10 @@
   color: var(--muted);
 }
 
-.details ul {
-  padding-left: 0;
-  list-style: none;
-}
-
 .details p a {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.details li::before {
-  content: "— ";
 }
 
 /* ---------- Middle: the picture ---------- */
@@ -154,20 +144,18 @@
   object-position: 50% 18%;
 }
 
-/* Thumbnails in a column down the left of the picture, centred top to bottom */
+/* Small thumbnails in a row along the bottom left of the picture */
 .thumbs {
   position: absolute;
   left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
+  bottom: 20px;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .thumb {
   position: relative;
-  width: 64px;
+  width: 46px;
   aspect-ratio: 3 / 4;
   padding: 0;
   border: 1px solid transparent;
@@ -436,12 +424,12 @@
 
   .thumbs {
     left: 10px;
-    gap: 6px;
+    bottom: 10px;
+    gap: 5px;
   }
 
-  /* Small enough for six views to stack inside the picture on a narrow phone */
   .thumb {
-    width: 42px;
+    width: 40px;
   }
 
   .buyPanel {
