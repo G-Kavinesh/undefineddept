@@ -6,16 +6,20 @@ import type { Product, ProductColor } from "./products";
 // proxy keeps them closed while the coming soon page is up).
 
 // Pictures live in public/images/products/<code>-<colour>-<view>.webp. Back and front
-// are flat mockups on the same light grey (#f5f5f5); "worn" (on a model, from the back)
-// and "model" (on a model, from the front) are photos so people can see the fit. The back comes first: it carries the print and is the
-// picture used on the home page, in the shop grid, the colour picker and the bag.
-type View = "back" | "front" | "worn" | "model";
+// are flat mockups on the same light grey (#f5f5f5). The rest are photos so people can
+// see the fit on both: "worn" and "model" (back and front, on him), then "worn2" and
+// "model2" (back and front, on her). The tee is unisex. The back comes first: it
+// carries the print and is the picture used on the home page, in the shop grid, the
+// colour picker and the bag.
+type View = "back" | "front" | "worn" | "model" | "worn2" | "model2";
 
 const VIEW_ALT: Record<View, string> = {
   back: "back view",
   front: "front view",
   worn: "worn, seen from the back",
   model: "worn, front view",
+  worn2: "worn, seen from the back",
+  model2: "worn, front view",
 };
 
 function colorway(code: string, label: string, name: string, swatch: string, views: View[]): ProductColor {
@@ -25,18 +29,18 @@ function colorway(code: string, label: string, name: string, swatch: string, vie
     images: views.map((view) => ({
       src: `/images/products/${code}-${name.toLowerCase()}-${view}.webp`,
       alt: `${label} in ${name.toLowerCase()}, ${VIEW_ALT[view]}`,
-      ...((view === "worn" || view === "model") && { photo: true }),
+      ...(view !== "back" && view !== "front" && { photo: true }),
     })),
   };
 }
 
 // The first drop: one tee in three colours, shown in this order.
-const black = colorway("ud-01", "Undefined Tee 001", "BLACK", "#111111", ["back", "front", "worn", "model"]);
+const black = colorway("ud-01", "Undefined Tee 001", "BLACK", "#111111", ["back", "front", "worn", "model", "worn2", "model2"]);
 
 const teeColors = [
-  colorway("ud-01", "Undefined Tee 001", "BEIGE", "#e4dfc5", ["back", "front", "worn", "model"]),
+  colorway("ud-01", "Undefined Tee 001", "BEIGE", "#e4dfc5", ["back", "front", "worn", "model", "worn2", "model2"]),
   black,
-  colorway("ud-01", "Undefined Tee 001", "WHITE", "#ffffff", ["back", "front", "worn", "model"]),
+  colorway("ud-01", "Undefined Tee 001", "WHITE", "#ffffff", ["back", "front", "worn", "model", "worn2", "model2"]),
 ];
 
 export const products: Product[] = [
@@ -46,7 +50,7 @@ export const products: Product[] = [
     price: 3000,
     category: "TEES",
     description:
-      "Oversize tee in 280gsm interlocked cotton. Dropped shoulders, a ribbed crew neck and an arched \"undefined\" print across the back, with the UDFDPT. script on the chest.",
+      "Oversize unisex tee in 280gsm interlocked cotton. Dropped shoulders, a ribbed crew neck and an arched \"undefined\" print across the back, with the UDFDPT. script on the chest.",
     sizes: ["S", "M", "L"],
     images: black.images,
     colors: teeColors,

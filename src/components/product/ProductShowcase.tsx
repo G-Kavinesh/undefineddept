@@ -79,7 +79,7 @@ export default function ProductShowcase({
           </nav>
           <h1 className={s.productName}>{name}</h1>
           <div className={s.price}>{formatPrice(product.price)}</div>
-          {isTee && <div className={s.fitLabel}>280GSM Interlocked Oversize Tee</div>}
+          {isTee && <div className={s.fitLabel}>280GSM Interlocked Oversize Unisex Tee</div>}
         </div>
 
         <div className={s.details}>
@@ -91,6 +91,7 @@ export default function ProductShowcase({
             <details>
               <summary>Fit</summary>
               <ul>
+                <li>Unisex: made to fit everyone</li>
                 <li>Boxy, cropped body</li>
                 <li>Dropped shoulders</li>
                 <li>Ribbed crew neck</li>
@@ -179,7 +180,7 @@ export default function ProductShowcase({
 
         {isTee && (
           <p className={s.fitNote}>
-            Cut boxy and cropped. See the{" "}
+            Unisex, oversized fit. See the{" "}
             <button type="button" className={s.linkButton} onClick={openSizeGuide}>
               size guide
             </button>{" "}

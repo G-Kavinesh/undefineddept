@@ -435,11 +435,13 @@
   }
 
   .thumbs {
-    left: 12px;
+    left: 10px;
+    gap: 6px;
   }
 
+  /* Small enough for six views to stack inside the picture on a narrow phone */
   .thumb {
-    width: 52px;
+    width: 42px;
   }
 
   .buyPanel {

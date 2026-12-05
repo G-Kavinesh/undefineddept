@@ -138,8 +138,9 @@ export default function SizeGuide({
             color: "var(--text-muted)",
           }}
         >
-          All measurements in inches, and may vary by ±0.5 inch from piece to piece. This is
-          an oversized fit with dropped shoulders: if you prefer a more regular fit, size down.
+          All measurements in inches, and may vary by ±0.5 inch from piece to piece. Unisex
+          sizing, in an oversized fit with dropped shoulders: if you prefer a more regular fit,
+          size down.
         </p>
 
         {/* Table */}
