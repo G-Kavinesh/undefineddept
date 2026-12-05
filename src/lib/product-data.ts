@@ -30,14 +30,13 @@ function colorway(code: string, label: string, name: string, swatch: string, vie
   };
 }
 
-// The first drop: one tee in three colours, shown in this order. Beige and White
-// have no front mockup yet; add "front" once its file is in public/images/products.
+// The first drop: one tee in three colours, shown in this order.
 const black = colorway("ud-01", "Undefined Tee 001", "BLACK", "#111111", ["back", "front", "worn", "model"]);
 
 const teeColors = [
-  colorway("ud-01", "Undefined Tee 001", "BEIGE", "#e4dfc5", ["back", "worn"]),
+  colorway("ud-01", "Undefined Tee 001", "BEIGE", "#e4dfc5", ["back", "front", "worn", "model"]),
   black,
-  colorway("ud-01", "Undefined Tee 001", "WHITE", "#ffffff", ["back", "worn"]),
+  colorway("ud-01", "Undefined Tee 001", "WHITE", "#ffffff", ["back", "front", "worn", "model"]),
 ];
 
 export const products: Product[] = [
