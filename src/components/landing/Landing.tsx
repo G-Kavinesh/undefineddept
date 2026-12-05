@@ -14,10 +14,11 @@ import s from "./landing.module.css";
 // the tees side by side (each opens its product page), an Instagram link, then the footer
 // with the email signup.
 
-// Hero photo: a cut-out of the black tee from behind, standing on the page colour
+// Hero photo: a cut-out of two people in the black tee, one from behind with the arched
+// print, one from the front, standing on the page colour
 const HERO = {
-  src: "/images/hero-ud-01-black.webp",
-  alt: "Undefined Tee 001 in black, worn, seen from the back with the arched “undefined” print",
+  src: "/images/hero-ud-01-duo.webp",
+  alt: "Undefined Tee 001 in black on two people: one seen from the back with the arched “undefined” print, one from the front",
 };
 
 
@@ -57,7 +58,7 @@ export default function Landing({ slug }: { slug: string }) {
               alt=""
               width={1862}
               height={716}
-              sizes="(max-width: 640px) 68vw, 70vw"
+              sizes="(max-width: 640px) 84vw, 86vw"
               preload
               fetchPriority="high"
               onLoad={hero.logoLoaded}
@@ -69,7 +70,7 @@ export default function Landing({ slug }: { slug: string }) {
               src={HERO.src}
               alt={HERO.alt}
               fill
-              sizes="(max-width: 640px) 100vw, 720px"
+              sizes="(max-width: 640px) 100vw, 1000px"
               preload
               fetchPriority="high"
               onLoad={hero.modelLoaded}

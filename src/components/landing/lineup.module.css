@@ -53,16 +53,15 @@
   outline-offset: -1px;
 }
 
-/* Phones: the row scrolls sideways, a tee and a bit at a time */
+/* Phones: the row scrolls sideways, a tee and a bit at a time, edge to edge with
+   no white margin at the sides */
 @media (max-width: 640px) {
   .rail {
     display: flex;
     justify-content: flex-start; /* centred, the first tee would sit out of reach */
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding: 0 16px;
-    padding: 0 16px;
-    gap: 8px;
+    gap: 2px;
     scrollbar-width: none;
   }
 

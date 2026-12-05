@@ -24,7 +24,7 @@
   /* Lowered by half of what the smaller size takes off, so it stays centred on
      the same line across his shoulders */
   top: calc(var(--header-h) + 7svh);
-  width: min(70vw, 1160px);
+  width: min(86vw, 1400px);
   pointer-events: none;
   opacity: 0;
   transform: translateX(-50%) scale(1.05);
@@ -40,13 +40,14 @@
   height: auto;
 }
 
-/* The cut-out at full height and its own 2:3 shape, centred, standing on the
+/* The cut-out at full height and its own shape, centred, standing on the
    bottom edge of the hero */
 .heroImage {
   position: relative;
   z-index: 1;
   height: 100%;
-  aspect-ratio: 2 / 3;
+  max-width: 100%;
+  aspect-ratio: 1758 / 1600;
   flex: none;
   overflow: hidden;
   opacity: 0;
@@ -162,12 +163,12 @@
   .hero {
     height: auto;
     min-height: 0;
-    /* header, gap, logo (68vw wide = 30vw tall), gap, then the model */
-    padding-top: calc(var(--header-h) + 40vw);
+    /* header, gap, logo (84vw wide = 32vw tall), gap, then the models */
+    padding-top: calc(var(--header-h) + 44vw);
   }
 
   .heroImage {
-    width: 80vw;
+    width: 94vw;
     height: auto;
   }
 
@@ -176,7 +177,7 @@
   .heroLogo {
     top: calc(var(--header-h) + 5vw);
     left: calc(50% + 1vw);
-    width: 68vw;
+    width: 84vw;
   }
 
   .statementText {
