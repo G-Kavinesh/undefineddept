@@ -1,7 +1,7 @@
 /* The About page: a long read, so a slightly larger lead, plain section headings in the
-   site's label style, and a measure that stays comfortable on wide screens. */
+   site's label style. Three quarters of the page wide on desktop, full width on phones. */
 .story {
-  max-width: 680px;
+  width: 75%;
   font-size: 15px;
   line-height: 1.8;
   color: var(--muted);
@@ -45,4 +45,10 @@
 
 .story a:hover {
   border-color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .story {
+    width: 100%;
+  }
 }

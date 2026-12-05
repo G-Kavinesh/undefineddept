@@ -2,14 +2,16 @@
 
 import { useEffect, useRef } from "react";
 
+// From the Undefined Tee 001 size chart, in inches. Chest is the flat width,
+// armpit to armpit.
 const MEASUREMENTS = [
-  { size: "S", chest: "106", length: "70", shoulder: "54" },
-  { size: "M", chest: "112", length: "72", shoulder: "56" },
-  { size: "L", chest: "118", length: "74", shoulder: "58" },
+  { size: "S", shoulder: "20.5", sleeve: "8.5", chest: "20.0", length: "28.5" },
+  { size: "M", shoulder: "21.0", sleeve: "9.0", chest: "21.0", length: "29.0" },
+  { size: "L", shoulder: "21.5", sleeve: "9.5", chest: "22.0", length: "29.5" },
 ];
 
 const cellStyle: React.CSSProperties = {
-  padding: "10px 16px",
+  padding: "10px 6px",
   textAlign: "center",
   fontSize: 13,
   fontVariantNumeric: "tabular-nums",
@@ -18,7 +20,7 @@ const cellStyle: React.CSSProperties = {
 const headerCellStyle: React.CSSProperties = {
   ...cellStyle,
   fontSize: 11,
-  letterSpacing: "0.06em",
+  letterSpacing: "0.04em",
   textTransform: "uppercase",
   fontWeight: 500,
   color: "var(--text)",
@@ -80,7 +82,7 @@ export default function SizeGuide({
           maxWidth: 520,
           maxHeight: "90vh",
           overflow: "auto",
-          padding: "40px 32px",
+          padding: "40px clamp(20px, 5vw, 32px)",
           position: "relative",
           border: "1px solid var(--line)",
         }}
@@ -136,8 +138,8 @@ export default function SizeGuide({
             color: "var(--text-muted)",
           }}
         >
-          All measurements in centimetres. Oversize fit — if between sizes, size down for
-          a less relaxed look.
+          All measurements in inches, and may vary by ±0.5 inch from piece to piece. This is
+          an oversized fit with dropped shoulders: if you prefer a more regular fit, size down.
         </p>
 
         {/* Table */}
@@ -152,9 +154,10 @@ export default function SizeGuide({
           <thead>
             <tr>
               <th style={headerCellStyle}>Size</th>
+              <th style={headerCellStyle}>Shoulder</th>
+              <th style={headerCellStyle}>Sleeve</th>
               <th style={headerCellStyle}>Chest</th>
               <th style={headerCellStyle}>Length</th>
-              <th style={headerCellStyle}>Shoulder</th>
             </tr>
           </thead>
           <tbody>
@@ -163,9 +166,10 @@ export default function SizeGuide({
                 <td style={{ ...bodyCellStyle, fontWeight: 500, color: "var(--text)" }}>
                   {row.size}
                 </td>
+                <td style={bodyCellStyle}>{row.shoulder}</td>
+                <td style={bodyCellStyle}>{row.sleeve}</td>
                 <td style={bodyCellStyle}>{row.chest}</td>
                 <td style={bodyCellStyle}>{row.length}</td>
-                <td style={bodyCellStyle}>{row.shoulder}</td>
               </tr>
             ))}
           </tbody>
@@ -187,17 +191,20 @@ export default function SizeGuide({
             }}
           >
             <div>
-              <span style={{ fontWeight: 500, color: "var(--text)" }}>Chest</span> — Lay the garment
-              flat. Measure across the chest, 2.5 cm below the armhole seam. Double for full
-              circumference.
+              <span style={{ fontWeight: 500, color: "var(--text)" }}>Shoulder</span> — From one
+              shoulder edge to the other.
+            </div>
+            <div>
+              <span style={{ fontWeight: 500, color: "var(--text)" }}>Sleeve</span> — From the
+              shoulder seam to the end of the sleeve.
+            </div>
+            <div>
+              <span style={{ fontWeight: 500, color: "var(--text)" }}>Chest</span> — Lay the tee flat
+              and measure straight across the fullest part of the chest, armpit to armpit.
             </div>
             <div>
               <span style={{ fontWeight: 500, color: "var(--text)" }}>Length</span> — From the
-              highest point of the shoulder seam straight down to the hem.
-            </div>
-            <div>
-              <span style={{ fontWeight: 500, color: "var(--text)" }}>Shoulder</span> — Seam to seam
-              across the back, measured flat.
+              highest point of the shoulder down to the bottom hem.
             </div>
           </div>
         </div>
