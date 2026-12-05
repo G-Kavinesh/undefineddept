@@ -6,14 +6,15 @@ import type { Product, ProductColor } from "./products";
 // proxy keeps them closed while the coming soon page is up).
 
 // Pictures live in public/images/products/<code>-<colour>-<view>.webp. Back and front
-// are flat mockups on the same light grey (#f5f5f5); "model" is one on-body shot so
-// people can see the fit. The back comes first: it carries the print and is the
+// are flat mockups on the same light grey (#f5f5f5); "worn" (on a model, from the back)
+// and "model" (on a model, from the front) are photos so people can see the fit. The back comes first: it carries the print and is the
 // picture used on the home page, in the shop grid, the colour picker and the bag.
-type View = "back" | "front" | "model";
+type View = "back" | "front" | "worn" | "model";
 
 const VIEW_ALT: Record<View, string> = {
   back: "back view",
   front: "front view",
+  worn: "worn, seen from the back",
   model: "worn, front view",
 };
 
@@ -24,19 +25,19 @@ function colorway(code: string, label: string, name: string, swatch: string, vie
     images: views.map((view) => ({
       src: `/images/products/${code}-${name.toLowerCase()}-${view}.webp`,
       alt: `${label} in ${name.toLowerCase()}, ${VIEW_ALT[view]}`,
-      ...(view === "model" && { photo: true }),
+      ...((view === "worn" || view === "model") && { photo: true }),
     })),
   };
 }
 
 // The first drop: one tee in three colours, shown in this order. Beige and White
-// have a back mockup only; add "front" once its file is in public/images/products.
-const black = colorway("ud-01", "Undefined Tee 001", "BLACK", "#111111", ["back", "front", "model"]);
+// have no front mockup yet; add "front" once its file is in public/images/products.
+const black = colorway("ud-01", "Undefined Tee 001", "BLACK", "#111111", ["back", "front", "worn", "model"]);
 
 const teeColors = [
-  colorway("ud-01", "Undefined Tee 001", "BEIGE", "#e4dfc5", ["back"]),
+  colorway("ud-01", "Undefined Tee 001", "BEIGE", "#e4dfc5", ["back", "worn"]),
   black,
-  colorway("ud-01", "Undefined Tee 001", "WHITE", "#ffffff", ["back"]),
+  colorway("ud-01", "Undefined Tee 001", "WHITE", "#ffffff", ["back", "worn"]),
 ];
 
 export const products: Product[] = [
