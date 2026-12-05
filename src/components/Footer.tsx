@@ -141,7 +141,7 @@ export default function Footer() {
 
       <div className={s.wordmark} aria-hidden>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/undefined-dept-logo.png" alt="" loading="lazy" />
+        <img src="/images/undefined-dept-wordmark-white.png" alt="" width={2012} height={174} decoding="async" />
       </div>
     </footer>
   );

@@ -307,17 +307,14 @@
 
 .wordmark {
   margin-top: clamp(28px, 3.5vw, 52px);
-  aspect-ratio: 2010 / 175;
-  overflow: hidden;
 }
 
+/* The file is already white lettering cropped to the letters, so it needs no filter or
+   cropping tricks (iPhone Safari didn't always draw the old filtered version) */
 .wordmark img {
+  display: block;
   width: 100%;
   height: auto;
-  display: block;
-  /* The file is black lettering in a wide frame: crop to the letters, then flip it to white */
-  margin-top: -12.86%;
-  filter: invert(1);
 }
 
 /* ---------- Small screens ---------- */
