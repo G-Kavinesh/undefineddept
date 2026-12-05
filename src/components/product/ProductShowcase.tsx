@@ -243,7 +243,7 @@ function usePiecesLeft(enabled: boolean) {
   return left;
 }
 
-// One picture at a time on the mockups' grey, with a strip of thumbnails when there
+// One picture at a time on the mockups' grey, with a column of thumbnails when there
 // is more than one view
 function Gallery({ images }: { images: ProductImage[] }) {
   const [index, setIndex] = useState(0);

@@ -154,12 +154,14 @@
   object-position: 50% 18%;
 }
 
-/* Thumbnails in a row along the bottom left of the picture */
+/* Thumbnails in a column down the left of the picture, centred top to bottom */
 .thumbs {
   position: absolute;
   left: 20px;
-  bottom: 20px;
+  top: 50%;
+  transform: translateY(-50%);
   display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
@@ -434,7 +436,6 @@
 
   .thumbs {
     left: 12px;
-    bottom: 12px;
   }
 
   .thumb {
