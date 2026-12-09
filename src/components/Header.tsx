@@ -14,12 +14,16 @@ import s from "@/components/site/site.module.css";
 // only fills in once the page scrolls; everywhere else it's solid from the start.
 // On every page it turns black with light text once the page has scrolled.
 // With `hideLogoAtTop` the logo waits until then too, because the hero shows it.
+// With `hideAtTop` the whole header does: the hero has the screen to itself, and the
+// header slides in once the page starts to scroll.
 export default function Header({
   overlay = false,
   hideLogoAtTop = false,
+  hideAtTop = false,
 }: {
   overlay?: boolean;
   hideLogoAtTop?: boolean;
+  hideAtTop?: boolean;
 }) {
   const { totalItems } = useCart();
   const pathname = usePathname();
@@ -52,7 +56,11 @@ export default function Header({
         Skip to content
       </a>
 
-      <header className={`${s.header} ${overlay ? s.overlay : ""} ${solid ? s.solid : ""} ${scrolled ? s.dark : ""}`}>
+      <header
+        className={`${s.header} ${overlay ? s.overlay : ""} ${solid ? s.solid : ""} ${scrolled ? s.dark : ""} ${
+          hideAtTop && !scrolled ? s.hiddenAtTop : ""
+        }`}
+      >
         <nav className={s.nav} aria-label="Main">
           <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined}>
             Shop

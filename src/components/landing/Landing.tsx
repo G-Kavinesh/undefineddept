@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SilkBackground from "@/components/SilkBackground";
 import TeeLineup from "./TeeLineup";
 import { instagramUrl, SOCIALS } from "@/lib/socials";
 import { useProducts } from "@/lib/product-context";
@@ -27,11 +28,11 @@ export default function Landing({ slug }: { slug: string }) {
 
   return (
     <div ref={pageRef}>
-      <Header overlay hideLogoAtTop />
+      <Header overlay hideLogoAtTop hideAtTop />
 
       <main id="main">
-        {/* Hero: the giant chrome logo on its own, centred. The heading is for screen
-            readers and search engines only. */}
+        {/* Hero: the giant chrome logo, centred on the moving grey silk from the links
+            page. The heading is for screen readers and search engines only. */}
         <section
           className={`${s.hero} ${hero.ready ? s.heroReady : ""}`}
           aria-labelledby="hero-title"
@@ -44,6 +45,7 @@ export default function Landing({ slug }: { slug: string }) {
           <noscript>
             <style>{`.${s.heroLogo}{opacity:1!important;transform:none!important}`}</style>
           </noscript>
+          <SilkBackground contained />
           {/* The chrome logo, huge */}
           <div className={s.heroLogo} aria-hidden="true">
             <Image
@@ -51,7 +53,7 @@ export default function Landing({ slug }: { slug: string }) {
               alt=""
               width={1862}
               height={716}
-              sizes="(max-width: 640px) 84vw, 86vw"
+              sizes="(max-width: 640px) 66vw, 60vw"
               preload
               fetchPriority="high"
               onLoad={hero.logoLoaded}

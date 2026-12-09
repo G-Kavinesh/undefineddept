@@ -264,7 +264,10 @@ const COLORS = [
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, // unused slots 4-7
 ];
 
-export default function SilkBackground() {
+// The moving grey silk. By default it covers the whole window behind the page (the
+// links page); with `contained` it fills its nearest positioned parent instead (the
+// home page hero). It stops drawing while the tab is hidden or it is scrolled out of view.
+export default function SilkBackground({ contained = false }: { contained?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -349,16 +352,25 @@ export default function SilkBackground() {
       raf = requestAnimationFrame(frame);
     }
 
-    // Pause when tab hidden
-    function onVisibility() {
-      if (document.hidden) {
-        running = false;
-        cancelAnimationFrame(raf);
-      } else {
-        running = true;
-        raf = requestAnimationFrame(frame);
-      }
+    // Draw only while the tab is showing and the canvas is on screen
+    let onScreen = true;
+    function update() {
+      const shouldRun = !document.hidden && onScreen;
+      if (shouldRun === running) return;
+      running = shouldRun;
+      cancelAnimationFrame(raf);
+      if (running) raf = requestAnimationFrame(frame);
     }
+    const onVisibility = update;
+
+    const io =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(([entry]) => {
+            onScreen = entry.isIntersecting;
+            update();
+          })
+        : null;
+    io?.observe(canvas);
 
     document.addEventListener("visibilitychange", onVisibility);
     raf = requestAnimationFrame(frame);
@@ -366,6 +378,7 @@ export default function SilkBackground() {
     return () => {
       running = false;
       cancelAnimationFrame(raf);
+      io?.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       gl.deleteProgram(prog);
       gl.deleteShader(vs);
@@ -377,8 +390,9 @@ export default function SilkBackground() {
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       style={{
-        position: "fixed",
+        position: contained ? "absolute" : "fixed",
         inset: 0,
         width: "100%",
         height: "100%",
