@@ -9,25 +9,20 @@
   min-height: 560px;
   max-height: 1100px;
   display: flex;
+  align-items: center;
   justify-content: center;
   padding-top: var(--header-h); /* starts below the header */
   background: var(--paper);
   overflow: hidden;
 }
 
-/* The chrome logo behind the model: wide, sitting high so his head and shoulders
-   cross it. Both pictures stay hidden until the hero is ready (.heroReady), then
-   the logo settles in and the model rises a beat later. */
+/* The chrome logo, wide and centred in the space below the header. Hidden until
+   the hero is ready (.heroReady), then it settles in. */
 .heroLogo {
-  position: absolute;
-  left: 50%;
-  /* Lowered by half of what the smaller size takes off, so it stays centred on
-     the same line across his shoulders */
-  top: calc(var(--header-h) + 7svh);
   width: min(86vw, 1400px);
   pointer-events: none;
   opacity: 0;
-  transform: translateX(-50%) scale(1.05);
+  transform: scale(1.05);
   transition:
     opacity 0.9s var(--ease),
     transform 1.6s var(--ease);
@@ -40,35 +35,7 @@
   height: auto;
 }
 
-/* The cut-out at full height and its own shape, centred, standing on the
-   bottom edge of the hero */
-.heroImage {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  max-width: 100%;
-  aspect-ratio: 1758 / 1600;
-  flex: none;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.9s var(--ease) 0.18s,
-    transform 1.3s var(--ease) 0.18s;
-  will-change: opacity, transform;
-}
-
-.heroImage img {
-  object-fit: contain;
-  object-position: 50% 100%;
-}
-
 .heroReady .heroLogo {
-  opacity: 1;
-  transform: translateX(-50%) scale(1);
-}
-
-.heroReady .heroImage {
   opacity: 1;
   transform: none;
 }
@@ -159,25 +126,18 @@
 /* ---------- Small screens ---------- */
 
 @media (max-width: 640px) {
-  /* Full width, as tall as the cut-out needs */
+  /* Only as tall as the logo needs, with room above and below */
   .hero {
     height: auto;
     min-height: 0;
-    /* header, gap, logo (84vw wide = 32vw tall), gap, then the models */
-    padding-top: calc(var(--header-h) + 44vw);
+    padding: calc(var(--header-h) + 14vw) 0 18vw;
   }
 
-  .heroImage {
-    width: 94vw;
-    height: auto;
-  }
-
-  /* Smaller and centred in the space above the model. Nudged right a touch:
-     the big U and D pull the eye left of the image's true middle. */
+  /* Nudged right a touch: the big U and D pull the eye left of the image's true
+     middle */
   .heroLogo {
-    top: calc(var(--header-h) + 5vw);
-    left: calc(50% + 1vw);
     width: 84vw;
+    margin-left: 2vw;
   }
 
   .statementText {
@@ -188,7 +148,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heroImage,
   .heroLogo {
     transition: none;
   }

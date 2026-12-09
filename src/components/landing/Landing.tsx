@@ -14,13 +14,6 @@ import s from "./landing.module.css";
 // the tees side by side (each opens its product page), an Instagram link, then the footer
 // with the email signup.
 
-// Hero photo: a cut-out of two people in the black tee, one from behind with the arched
-// print, one from the front, standing on the page colour
-const HERO = {
-  src: "/images/hero-ud-01-duo.webp",
-  alt: "Undefined Tee 001 in black on two people: one seen from the back with the arched “undefined” print, one from the front",
-};
-
 
 export default function Landing({ slug }: { slug: string }) {
   const { getProduct } = useProducts();
@@ -37,8 +30,8 @@ export default function Landing({ slug }: { slug: string }) {
       <Header overlay hideLogoAtTop />
 
       <main id="main">
-        {/* Hero: the model stands in front of a giant chrome logo. The heading is
-            for screen readers and search engines only. */}
+        {/* Hero: the giant chrome logo on its own, centred. The heading is for screen
+            readers and search engines only. */}
         <section
           className={`${s.hero} ${hero.ready ? s.heroReady : ""}`}
           aria-labelledby="hero-title"
@@ -49,9 +42,9 @@ export default function Landing({ slug }: { slug: string }) {
           </h1>
           {/* Shown straight away when JavaScript is off */}
           <noscript>
-            <style>{`.${s.heroLogo},.${s.heroImage}{opacity:1!important;transform:none!important}`}</style>
+            <style>{`.${s.heroLogo}{opacity:1!important;transform:none!important}`}</style>
           </noscript>
-          {/* The chrome logo, huge, behind the model */}
+          {/* The chrome logo, huge */}
           <div className={s.heroLogo} aria-hidden="true">
             <Image
               src="/images/udfdpt-chrome-hero-v2.webp"
@@ -63,18 +56,6 @@ export default function Landing({ slug }: { slug: string }) {
               fetchPriority="high"
               onLoad={hero.logoLoaded}
               onError={hero.logoLoaded}
-            />
-          </div>
-          <div className={s.heroImage}>
-            <Image
-              src={HERO.src}
-              alt={HERO.alt}
-              fill
-              sizes="(max-width: 640px) 100vw, 1000px"
-              preload
-              fetchPriority="high"
-              onLoad={hero.modelLoaded}
-              onError={hero.modelLoaded}
             />
           </div>
         </section>
@@ -111,21 +92,19 @@ export default function Landing({ slug }: { slug: string }) {
   );
 }
 
-// The hero waits until both pictures are downloaded and decoded (Next calls onLoad
-// after decoding), and on a first visit until the preloader starts lifting, then the
-// logo settles in and the model rises in front of it. If a picture is slow, it is
-// shown anyway after HERO_TIMEOUT_MS rather than leaving the hero empty.
+// The hero waits until the logo is downloaded and decoded (Next calls onLoad after
+// decoding), and on a first visit until the preloader starts lifting, then the logo
+// settles in. If it is slow, it is shown anyway after HERO_TIMEOUT_MS rather than
+// leaving the hero empty.
 const HERO_TIMEOUT_MS = 5000;
 
 function useHeroEntrance() {
   const [logo, setLogo] = useState(false);
-  const [model, setModel] = useState(false);
   const [curtainUp, setCurtainUp] = useState(() => !preloaderActive());
 
   useEffect(() => {
     const t = setTimeout(() => {
       setLogo(true);
-      setModel(true);
     }, HERO_TIMEOUT_MS);
     return () => clearTimeout(t);
   }, []);
@@ -143,9 +122,8 @@ function useHeroEntrance() {
   }, [curtainUp]);
 
   return {
-    ready: logo && model && curtainUp,
+    ready: logo && curtainUp,
     logoLoaded: useCallback(() => setLogo(true), []),
-    modelLoaded: useCallback(() => setModel(true), []),
   };
 }
 
