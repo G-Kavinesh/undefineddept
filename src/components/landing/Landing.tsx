@@ -31,8 +31,8 @@ export default function Landing({ slug }: { slug: string }) {
       <Header overlay />
 
       <main id="main">
-        {/* Hero: the giant chrome logo, centred on the moving grey silk from the links
-            page. The heading is for screen readers and search engines only. */}
+        {/* Hero: the giant chrome logo, centred on the moving black silk
+            background. The heading is for screen readers and search engines only. */}
         <section
           className={`${s.hero} ${hero.ready ? s.heroReady : ""}`}
           aria-labelledby="hero-title"
@@ -45,7 +45,7 @@ export default function Landing({ slug }: { slug: string }) {
           <noscript>
             <style>{`.${s.heroLogo}{opacity:1!important;transform:none!important}`}</style>
           </noscript>
-          <SilkBackground contained />
+          <SilkBackground contained tone="black" />
           {/* The chrome logo, huge */}
           <div className={s.heroLogo} aria-hidden="true">
             <Image
@@ -61,7 +61,7 @@ export default function Landing({ slug }: { slug: string }) {
             />
           </div>
           <Link href="/shop" className={s.shopLink}>
-            shop now
+            Shop now <span aria-hidden="true">&rarr;</span>
           </Link>
         </section>
 

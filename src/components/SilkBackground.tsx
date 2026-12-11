@@ -30,7 +30,7 @@ uniform vec4 u_cursor;
 #define u_colorCount u_scene.w
 #define u_scale u_shape.x
 #define u_intensity u_shape.y
-#define u_paramA u_shape.z
+#define u_blackSilk u_shape.z
 #define u_warp u_shape.w
 #define u_detail u_surface.x
 #define u_contrast u_surface.y
@@ -170,7 +170,13 @@ vec3 shade(vec2 uv, vec2 p, float t) {
     q.x += amp / i * cos(i * 2.4 * q.y + t * 0.8 + u_seed);
     q.y += amp / i * cos(i * 1.7 * q.x + t * 0.6);
   }
-  return palette(0.5 + 0.5 * sin(q.x + q.y));
+  float fold = 0.5 + 0.5 * sin(q.x + q.y);
+  if (u_blackSilk > 0.5) {
+    float sheen = 0.16 * pow(fold, 5.0);
+    float highlight = 0.80 * pow(fold, 48.0);
+    return vec3(0.018 + sheen + highlight);
+  }
+  return palette(fold);
 }
 
 void main() {
@@ -264,10 +270,16 @@ const COLORS = [
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, // unused slots 4-7
 ];
 
-// The moving grey silk. By default it covers the whole window behind the page (the
+// The moving silk. By default it covers the whole window behind the page (the
 // links page); with `contained` it fills its nearest positioned parent instead (the
 // home page hero). It stops drawing while the tab is hidden or it is scrolled out of view.
-export default function SilkBackground({ contained = false }: { contained?: boolean }) {
+export default function SilkBackground({
+  contained = false,
+  tone = "silver",
+}: {
+  contained?: boolean;
+  tone?: "silver" | "black";
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -321,9 +333,10 @@ export default function SilkBackground({ contained = false }: { contained?: bool
 
     // Static uniforms
     gl.uniform3fv(loc.colors, COLORS);
-    gl.uniform4f(loc.shape, 1.26, 0.09, 0.50, 0.00);
-    gl.uniform4f(loc.surface, 2.40, 1.11, -0.07, 0.00);
-    gl.uniform4f(loc.finish, 0.00, 0.00, 0.000, 0.17);
+    const blackSilk = tone === "black";
+    gl.uniform4f(loc.shape, 1.26, 0.09, blackSilk ? 1 : 0, 0.00);
+    gl.uniform4f(loc.surface, 2.40, blackSilk ? 1 : 1.11, blackSilk ? 0 : -0.07, 0.00);
+    gl.uniform4f(loc.finish, 0.00, 0.00, 0.000, blackSilk ? 0.045 : 0.17);
     gl.uniform4f(loc.transform, 1581.0, 0.00, 0.00, 1.0);
     gl.uniform4f(loc.space, -0.23, 0.00, 0.0, 0.0);
     gl.uniform4f(loc.cursor, 0.0, 2.0, 0.65, 0.46);
@@ -385,7 +398,7 @@ export default function SilkBackground({ contained = false }: { contained?: bool
       gl.deleteShader(fs);
       gl.deleteBuffer(buf);
     };
-  }, []);
+  }, [tone]);
 
   return (
     <canvas

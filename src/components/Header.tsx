@@ -26,13 +26,17 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
   const pathname = usePathname();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDialogElement>(null);
+  const closeAnimation = useRef<Animation | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuMode, setMenuMode] = useState<"native" | "fallback" | null>(null);
   const menuOpen = menuMode !== null;
   const [bumping, setBumping] = useState(false);
 
-  const closeMenu = useCallback(() => {
+  const resetMenu = useCallback(() => {
     const drawer = drawerRef.current;
+    closeAnimation.current?.cancel();
+    closeAnimation.current = null;
+    drawer?.removeAttribute("data-closing");
     if (typeof drawer?.close === "function") drawer.close();
     else if (drawer?.hasAttribute("open")) {
       drawer.removeAttribute("open");
@@ -40,6 +44,25 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
     }
     setMenuMode(null);
   }, []);
+
+  const closeMenu = () => {
+    const drawer = drawerRef.current;
+    if (!drawer?.hasAttribute("open") || drawer.hasAttribute("data-closing")) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof drawer.animate !== "function") {
+      resetMenu();
+      return;
+    }
+
+    const transform = getComputedStyle(drawer).transform;
+    drawer.setAttribute("data-closing", "");
+    const animation = drawer.animate(
+      [{ transform }, { transform: "translateX(-100%)" }],
+      { duration: 280, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" },
+    );
+    closeAnimation.current = animation;
+    void animation.finished.then(resetMenu, () => {});
+  };
 
   const openMenu = () => {
     const drawer = drawerRef.current;
@@ -55,7 +78,6 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
     }
   };
 
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
@@ -66,16 +88,16 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
   useEffect(() => {
     const mobile = window.matchMedia("(max-width: 760px)");
     const closeOnDesktop = () => {
-      if (!mobile.matches) closeMenu();
+      if (!mobile.matches) resetMenu();
     };
     window.addEventListener("resize", closeOnDesktop);
     return () => window.removeEventListener("resize", closeOnDesktop);
-  }, [closeMenu]);
+  }, [resetMenu]);
 
   useEffect(() => {
-    const frame = requestAnimationFrame(closeMenu);
+    const frame = requestAnimationFrame(resetMenu);
     return () => cancelAnimationFrame(frame);
-  }, [pathname, closeMenu]);
+  }, [pathname, resetMenu]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -105,7 +127,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
       key={href}
       href={href}
       aria-current={pathname === href || pathname.startsWith(href + "/") ? "page" : undefined}
-      onNavigate={closeMenu}
+      onNavigate={resetMenu}
     >
       {label}
     </Link>
@@ -159,9 +181,6 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
         </div>
       </header>
 
-      {menuMode === "fallback" && (
-        <div className={s.drawerBackdrop} aria-hidden="true" onClick={closeMenu} />
-      )}
       <dialog
         role="dialog"
         aria-modal="true"
@@ -170,6 +189,10 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
         className={s.drawer}
         aria-labelledby="site-menu-title"
         onClose={() => setMenuMode(null)}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeMenu();
+        }}
         onKeyDown={(event) => {
           if (typeof event.currentTarget.showModal === "function") return;
           if (event.key === "Escape") closeMenu();
@@ -199,7 +222,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
           </div>
           <nav className={s.drawerNav} aria-label="Main">
             {navLinks}
-            <Link href="/cart" aria-current={pathname === "/cart" ? "page" : undefined} onNavigate={closeMenu}>
+            <Link href="/cart" aria-current={pathname === "/cart" ? "page" : undefined} onNavigate={resetMenu}>
               {bagLabel}
             </Link>
           </nav>
@@ -214,6 +237,9 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
           )}
         </div>
       </dialog>
+      {menuMode === "fallback" && (
+        <div className={s.drawerBackdrop} aria-hidden="true" onClick={closeMenu} />
+      )}
     </>
   );
 }

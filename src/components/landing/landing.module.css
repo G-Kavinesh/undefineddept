@@ -13,8 +13,18 @@
   justify-content: center;
   padding-top: var(--header-h); /* starts below the header */
   /* Under the moving silk (SilkBackground), and what shows until it starts */
-  background: #d9d9d9;
+  background: #0a0a0a;
   overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 34%;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
+  pointer-events: none;
 }
 
 /* The chrome logo, wide and centred in the space below the header, over the silk.
@@ -56,29 +66,41 @@
   bottom: clamp(24px, 8svh, 76px);
   left: 50%;
   transform: translateX(-50%);
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  padding-inline: 12px;
-  font-family: "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  font-size: clamp(20px, 1.6vw, 30px);
-  font-weight: 300;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(22px, 3vw, 40px);
+  min-height: 48px;
+  padding: 0 clamp(16px, 2vw, 24px);
+  border: 1px solid #fff;
+  background: #fff;
+  color: #111;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   line-height: 1.2;
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.24s var(--ease), background-color 0.24s var(--ease);
 }
 
-.shopLink,
-.shopLink:hover {
-  color: #000;
+.shopLink span {
+  font-size: 18px;
+  font-weight: 400;
+  transition: transform 0.24s var(--ease);
 }
 
-.shopLink:hover {
-  text-decoration-thickness: 2px;
+.shopLink:is(:hover, :focus-visible) {
+  background-color: #111;
+  color: #fff;
+}
+
+.shopLink:is(:hover, :focus-visible) span {
+  transform: translateX(3px);
 }
 
 .shopLink:focus-visible {
-  outline-color: currentColor;
+  outline-color: #fff;
 }
 
 /* ---------- Statement ---------- */
@@ -158,6 +180,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .shopLink,
+  .shopLink span {
+    transition: none;
+  }
+
+  .shopLink:is(:hover, :focus-visible) span {
+    transform: none;
+  }
   .heroLogo {
     transition: none;
   }
