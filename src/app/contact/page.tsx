@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import InfoPage from "@/components/InfoPage";
+import PageShell from "@/components/site/PageShell";
+import InfoNav from "@/components/site/InfoNav";
 import { BotTrap } from "@/components/SignupFields";
 import { CONTACT_EMAIL } from "@/lib/socials";
+import s from "./contact.module.css";
 
 // The form sends to the shop's inbox through /api/contact
 export default function ContactPage() {
@@ -41,52 +43,60 @@ export default function ContactPage() {
   };
 
   return (
-    <InfoPage
-      title="Contact"
-      intro={
-        <>
-          Have a question about your order, sizing, or anything else? Drop us a message and
-          we&apos;ll get back to you within 24 hours.
-        </>
-      }
-    >
-      <p>
-        <span className="ud-label ud-label-ink">Email</span>
-        <br />
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-      </p>
+    <PageShell>
+      <div className={s.contact}>
+        <div className={`ud-wrap ${s.inner}`}>
+          <div className={s.content}>
+            <div className={s.intro}>
+              <h1 className={`ud-display ${s.title}`}>Contact</h1>
+              <p>
+                Have a question about your order, sizing, or anything else? Drop us a message and
+                we&apos;ll get back to you within 24 hours.
+              </p>
+              <div className={s.direct}>
+                <span className="ud-label ud-label-ink">Email us directly</span>
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              </div>
+            </div>
 
-      {sent ? (
-        <div className="ud-choice" role="status" style={{ marginTop: 32 }}>
-          Message sent — we&apos;ll be in touch
+            <section className={s.panel} aria-labelledby="contact-form-title">
+              <h2 id="contact-form-title">Send us a message</h2>
+              {sent ? (
+                <p className={s.feedback} role="status">
+                  Message sent. We&apos;ll be in touch.
+                </p>
+              ) : (
+                <form onSubmit={handleSubmit} className="ud-form">
+                  <BotTrap value={trap} onChange={setTrap} />
+                  <div className={`ud-row-2 ${s.fields}`}>
+                    <div className="ud-field">
+                      <label htmlFor="contact-name">Name</label>
+                      <input id="contact-name" type="text" name="name" autoComplete="name" required className="ud-input" />
+                    </div>
+                    <div className="ud-field">
+                      <label htmlFor="contact-email">Email</label>
+                      <input id="contact-email" type="email" name="email" autoComplete="email" required className="ud-input" />
+                    </div>
+                  </div>
+                  <div className="ud-field">
+                    <label htmlFor="contact-message">Message</label>
+                    <textarea id="contact-message" name="message" required maxLength={4000} rows={6} className="ud-input" />
+                  </div>
+                  {error && <p role="alert" className={s.feedback}>{error}</p>}
+                  <button type="submit" disabled={sending} className={`ud-btn ${s.submit}`}>
+                    {sending ? "Sending..." : "Send message"}
+                    {!sending && <span aria-hidden="true">&rarr;</span>}
+                  </button>
+                </form>
+              )}
+            </section>
+          </div>
+
+          <div className={s.help}>
+            <InfoNav />
+          </div>
         </div>
-      ) : (
-        <form onSubmit={handleSubmit} className="ud-form" style={{ marginTop: 32, maxWidth: 560 }}>
-          <BotTrap value={trap} onChange={setTrap} />
-          <div className="ud-row-2">
-            <div className="ud-field">
-              <label htmlFor="contact-name">Name</label>
-              <input id="contact-name" type="text" name="name" autoComplete="name" required className="ud-input" />
-            </div>
-            <div className="ud-field">
-              <label htmlFor="contact-email">Email</label>
-              <input id="contact-email" type="email" name="email" autoComplete="email" required className="ud-input" />
-            </div>
-          </div>
-          <div className="ud-field">
-            <label htmlFor="contact-message">Message</label>
-            <textarea id="contact-message" name="message" required maxLength={4000} rows={6} className="ud-input" />
-          </div>
-          <button type="submit" disabled={sending} className="ud-btn ud-btn-block" style={{ marginTop: 6 }}>
-            {sending ? "Sending…" : "Send message"} {!sending && <span className="ud-arrow">→</span>}
-          </button>
-          {error && (
-            <div role="alert" style={{ fontSize: 12, color: "var(--accent)" }}>
-              {error}
-            </div>
-          )}
-        </form>
-      )}
-    </InfoPage>
+      </div>
+    </PageShell>
   );
 }
