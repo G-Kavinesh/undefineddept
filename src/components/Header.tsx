@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,27 +10,52 @@ import { instagramUrl, tiktokUrl } from "@/lib/socials";
 import { InstagramIcon, TikTokIcon } from "@/components/site/icons";
 import s from "@/components/site/site.module.css";
 
-// The top of every page: the header with the chrome logo. On the home page (`overlay`) the header floats over the hero and
-// only fills in once the page scrolls; everywhere else it's solid from the start.
-// On every page it turns black with light text once the page has scrolled.
-// With `hideLogoAtTop` the logo waits until then too, because the hero shows it.
-// With `hideAtTop` the whole header does: the hero has the screen to itself, and the
-// header slides in once the page starts to scroll.
-export default function Header({
-  overlay = false,
-  hideLogoAtTop = false,
-  hideAtTop = false,
-}: {
-  overlay?: boolean;
-  hideLogoAtTop?: boolean;
-  hideAtTop?: boolean;
-}) {
+const MAIN_LINKS = [
+  { href: "/shop", label: "Shop" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+const SOCIAL_LINKS = [
+  { href: instagramUrl(), label: "Instagram", Icon: InstagramIcon },
+  { href: tiktokUrl(), label: "TikTok", Icon: TikTokIcon },
+].filter(({ href }) => href);
+
+export default function Header({ overlay = false }: { overlay?: boolean }) {
   const { totalItems } = useCart();
   const pathname = usePathname();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDialogElement>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [menuMode, setMenuMode] = useState<"native" | "fallback" | null>(null);
+  const menuOpen = menuMode !== null;
   const [bumping, setBumping] = useState(false);
 
-  // Once the page scrolls the header turns black, on every page
+  const closeMenu = useCallback(() => {
+    const drawer = drawerRef.current;
+    if (typeof drawer?.close === "function") drawer.close();
+    else if (drawer?.hasAttribute("open")) {
+      drawer.removeAttribute("open");
+      toggleRef.current?.focus();
+    }
+    setMenuMode(null);
+  }, []);
+
+  const openMenu = () => {
+    const drawer = drawerRef.current;
+    if (!drawer || drawer.hasAttribute("open")) return;
+
+    if (typeof drawer.showModal === "function") {
+      drawer.showModal();
+      setMenuMode("native");
+    } else {
+      drawer.setAttribute("open", "");
+      drawer.querySelector("button")?.focus();
+      setMenuMode("fallback");
+    }
+  };
+
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
@@ -38,17 +63,54 @@ export default function Header({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // The bag count gives a small hop when something is added
   useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const closeOnDesktop = () => {
+      if (!mobile.matches) closeMenu();
+    };
+    window.addEventListener("resize", closeOnDesktop);
+    return () => window.removeEventListener("resize", closeOnDesktop);
+  }, [closeMenu]);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(closeMenu);
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, closeMenu]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => { root.style.overflow = previous; };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    let timeout: ReturnType<typeof setTimeout>;
     const onAdded = () => {
       setBumping(true);
-      setTimeout(() => setBumping(false), 500);
+      clearTimeout(timeout);
+      timeout = setTimeout(() => setBumping(false), 500);
     };
     window.addEventListener("bag-item-added", onAdded);
-    return () => window.removeEventListener("bag-item-added", onAdded);
+    return () => {
+      window.removeEventListener("bag-item-added", onAdded);
+      clearTimeout(timeout);
+    };
   }, []);
 
-  const solid = !overlay || scrolled;
+  const navLinks = MAIN_LINKS.map(({ href, label }) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={pathname === href || pathname.startsWith(href + "/") ? "page" : undefined}
+      onNavigate={closeMenu}
+    >
+      {label}
+    </Link>
+  ));
+  const bagLabel = `Bag (${totalItems})`;
 
   return (
     <>
@@ -56,57 +118,102 @@ export default function Header({
         Skip to content
       </a>
 
-      <header
-        className={`${s.header} ${overlay ? s.overlay : ""} ${solid ? s.solid : ""} ${scrolled ? s.dark : ""} ${
-          hideAtTop && !scrolled ? s.hiddenAtTop : ""
-        }`}
-      >
+      <header className={`${s.header} ${overlay ? s.overlay : s.solid} ${scrolled ? s.dark : ""}`}>
         <nav className={s.nav} aria-label="Main">
-          <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined}>
-            Shop
-          </Link>
-          <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>
-            Contact
-          </Link>
+          {navLinks}
         </nav>
-
-        <Link
-          href="/"
-          className={`${s.logo} ${hideLogoAtTop && !solid ? s.logoHidden : ""}`}
-          aria-label={`${SITE_NAME} home`}
+        <button
+          type="button"
+          ref={toggleRef}
+          className={s.menuToggle}
+          aria-controls="site-menu"
+          aria-expanded={menuOpen}
+          onClick={openMenu}
         >
-          {/* The chrome logo at a web size (the full file is for print and share images) */}
-          {/* When the hero carries the logo, this one isn't needed until scrolling, so it
-              doesn't compete with the hero pictures */}
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M3 8h18M3 16h18" />
+          </svg>
+          Menu
+        </button>
+
+        <Link href="/" className={s.logo} aria-label={`${SITE_NAME} home`}>
           <Image
             src="/images/udfdpt-chrome-header-v2.webp"
             alt=""
             width={560}
             height={215}
             loading="eager"
-            fetchPriority={hideLogoAtTop ? "low" : "high"}
+            fetchPriority={overlay ? "low" : "high"}
           />
         </Link>
 
         <div className={s.navRight}>
-          {/* Words on desktop, icons on phones where there isn't room for both */}
-          {instagramUrl() && (
-            <a href={instagramUrl()} target="_blank" rel="noopener noreferrer" className={s.social} aria-label="Instagram">
-              <span className={s.socialWord}>Instagram</span>
-              <InstagramIcon size={18} />
+          {SOCIAL_LINKS.map(({ href, label }) => (
+            <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={s.social}>
+              {label}
             </a>
-          )}
-          {tiktokUrl() && (
-            <a href={tiktokUrl()} target="_blank" rel="noopener noreferrer" className={s.social} aria-label="TikTok">
-              <span className={s.socialWord}>TikTok</span>
-              <TikTokIcon size={18} />
-            </a>
-          )}
+          ))}
           <Link href="/cart" className={bumping ? s.bump : ""} aria-current={pathname === "/cart" ? "page" : undefined}>
-            Bag ({totalItems})
+            {bagLabel}
           </Link>
         </div>
       </header>
+
+      {menuMode === "fallback" && (
+        <div className={s.drawerBackdrop} aria-hidden="true" onClick={closeMenu} />
+      )}
+      <dialog
+        role="dialog"
+        aria-modal="true"
+        ref={drawerRef}
+        id="site-menu"
+        className={s.drawer}
+        aria-labelledby="site-menu-title"
+        onClose={() => setMenuMode(null)}
+        onKeyDown={(event) => {
+          if (typeof event.currentTarget.showModal === "function") return;
+          if (event.key === "Escape") closeMenu();
+          if (event.key !== "Tab") return;
+
+          const controls = event.currentTarget.querySelectorAll<HTMLElement>("button, a[href]");
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          const atEdge = event.shiftKey ? event.target === first : event.target === last;
+          if (atEdge) {
+            event.preventDefault();
+            (event.shiftKey ? last : first)?.focus();
+          }
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMenu();
+        }}
+      >
+        <div className={s.drawerInner}>
+          <div className={s.drawerTop}>
+            <h2 id="site-menu-title">Menu</h2>
+            <button type="button" className={s.drawerClose} aria-label="Close menu" onClick={closeMenu}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+          <nav className={s.drawerNav} aria-label="Main">
+            {navLinks}
+            <Link href="/cart" aria-current={pathname === "/cart" ? "page" : undefined} onNavigate={closeMenu}>
+              {bagLabel}
+            </Link>
+          </nav>
+          {SOCIAL_LINKS.length > 0 && (
+            <div className={s.drawerSocials}>
+              {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+                <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+                  <Icon size={17} /> {label}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+      </dialog>
     </>
   );
 }

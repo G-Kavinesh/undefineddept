@@ -6,13 +6,12 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SilkBackground from "@/components/SilkBackground";
 import TeeLineup from "./TeeLineup";
-import { instagramUrl, SOCIALS } from "@/lib/socials";
 import { useProducts } from "@/lib/product-context";
 import { PRELOADER_EXIT, preloaderActive } from "@/components/site/PreloaderRunner";
 import s from "./landing.module.css";
 
 // The home page after launch: one tee, sold like it matters. Hero, a statement,
-// the tees side by side (each opens its product page), an Instagram link, then the footer
+// the tees side by side (each opens its product page), then the footer
 // with the email signup.
 
 
@@ -28,7 +27,7 @@ export default function Landing({ slug }: { slug: string }) {
 
   return (
     <div ref={pageRef}>
-      <Header overlay hideLogoAtTop hideAtTop />
+      <Header overlay />
 
       <main id="main">
         {/* Hero: the giant chrome logo, centred on the moving grey silk from the links
@@ -75,18 +74,6 @@ export default function Landing({ slug }: { slug: string }) {
         </section>
 
         <TeeLineup product={product} />
-
-        {/* Instagram: a plain follow link until there are posts worth showing here */}
-        {SOCIALS.instagram && (
-          <section className={s.follow} aria-label="Instagram">
-            <a href={instagramUrl()} target="_blank" rel="noopener noreferrer" className={s.followLink}>
-              <span className={s.followLabel}>Follow on Instagram</span>
-              <span className={`ud-display ${s.followHandle}`}>@{SOCIALS.instagram}</span>
-            </a>
-          </section>
-        )}
-
-
       </main>
 
       <Footer />
