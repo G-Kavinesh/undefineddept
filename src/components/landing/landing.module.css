@@ -60,7 +60,6 @@
   place-items: center;
   min-height: 44px;
   padding-inline: 12px;
-  color: var(--paper);
   font-family: "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
   font-size: clamp(20px, 1.6vw, 30px);
   font-weight: 300;
@@ -69,13 +68,17 @@
   text-underline-offset: 0.22em;
 }
 
+.shopLink,
 .shopLink:hover {
-  color: var(--paper);
+  color: #000;
+}
+
+.shopLink:hover {
   text-decoration-thickness: 2px;
 }
 
 .shopLink:focus-visible {
-  outline-color: var(--paper);
+  outline-color: currentColor;
 }
 
 /* ---------- Statement ---------- */
