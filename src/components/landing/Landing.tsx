@@ -61,7 +61,7 @@ export default function Landing({ slug }: { slug: string }) {
             />
           </div>
           <Link href="/shop" className={s.shopLink}>
-            Shop now <span aria-hidden="true">&rarr;</span>
+            <span>Shop now</span>
           </Link>
         </section>
 

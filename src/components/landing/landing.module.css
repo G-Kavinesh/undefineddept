@@ -63,40 +63,33 @@
 .shopLink {
   position: absolute;
   z-index: 2;
-  bottom: clamp(18px, 5svh, 52px);
+  bottom: clamp(12px, 4svh, 44px);
   left: 50%;
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: clamp(12px, 1.8vw, 25px);
   min-height: 44px;
-  padding: 0 clamp(12px, 1.6vw, 20px);
-  border: 1px solid #fff;
-  background: #fff;
-  color: #111;
-  font-size: 12px;
+  color: #fff;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.07em;
   line-height: 1.2;
-  text-transform: uppercase;
   white-space: nowrap;
-  transition: color 0.24s var(--ease), background-color 0.24s var(--ease);
 }
 
 .shopLink span {
-  font-size: 18px;
-  font-weight: 400;
-  transition: transform 0.24s var(--ease);
+  padding: 6px 11px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  transition: background-color 0.24s var(--ease);
 }
 
 .shopLink:is(:hover, :focus-visible) {
-  background-color: #111;
   color: #fff;
 }
 
 .shopLink:is(:hover, :focus-visible) span {
-  transform: translateX(3px);
+  background-color: rgb(255 255 255 / 13%);
 }
 
 .shopLink:focus-visible {
@@ -169,14 +162,7 @@
   }
 
   .shopLink {
-    bottom: 8px;
-    gap: 10px;
-    padding-inline: 12px;
-    font-size: 10px;
-  }
-
-  .shopLink span {
-    font-size: 15px;
+    bottom: 2px;
   }
 
   .statementText {
@@ -187,7 +173,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shopLink,
   .shopLink span {
     transition: none;
   }
