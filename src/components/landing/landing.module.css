@@ -50,6 +50,34 @@
   transform: none;
 }
 
+.shopLink {
+  position: absolute;
+  z-index: 2;
+  bottom: clamp(24px, 8svh, 76px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  color: var(--paper);
+  font-size: clamp(20px, 1.6vw, 30px);
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-shadow: 0 1px 2px #12100e, 0 0 6px #12100e;
+}
+
+.shopLink:hover {
+  color: var(--paper);
+  text-decoration-thickness: 2px;
+}
+
+.shopLink:focus-visible {
+  outline-color: var(--paper);
+  box-shadow: 0 0 0 6px var(--ink);
+}
+
 /* ---------- Statement ---------- */
 
 .statement {
@@ -148,6 +176,10 @@
   .heroLogo {
     --logo-w: 66vw;
     top: 0;
+  }
+
+  .shopLink {
+    bottom: 12px;
   }
 
   .statementText {

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SilkBackground from "@/components/SilkBackground";
@@ -60,6 +61,9 @@ export default function Landing({ slug }: { slug: string }) {
               onError={hero.logoLoaded}
             />
           </div>
+          <Link href="/shop" className={s.shopLink}>
+            shop now
+          </Link>
         </section>
 
         {/* Statement */}
