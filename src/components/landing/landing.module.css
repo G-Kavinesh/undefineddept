@@ -61,11 +61,12 @@
   min-height: 44px;
   padding-inline: 12px;
   color: var(--paper);
+  font-family: "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
   font-size: clamp(20px, 1.6vw, 30px);
+  font-weight: 300;
   line-height: 1.2;
   text-decoration: underline;
   text-underline-offset: 0.22em;
-  text-shadow: 0 1px 2px #12100e, 0 0 6px #12100e;
 }
 
 .shopLink:hover {
@@ -75,7 +76,6 @@
 
 .shopLink:focus-visible {
   outline-color: var(--paper);
-  box-shadow: 0 0 0 6px var(--ink);
 }
 
 /* ---------- Statement ---------- */
