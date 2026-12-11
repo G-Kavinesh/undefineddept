@@ -12,7 +12,7 @@ const PAGES = [
   { href: "/accessibility", label: "Accessibility" },
 ];
 
-// The help pages, listed beside each one's content
+// Shared navigation for the contact and help pages.
 export default function InfoNav() {
   const pathname = usePathname();
   return (
@@ -20,7 +20,7 @@ export default function InfoNav() {
       <ul>
         {PAGES.map((p) => (
           <li key={p.href}>
-            <Link href={p.href} aria-current={pathname === p.href ? "page" : undefined}>
+            <Link href={p.href} aria-current={pathname === p.href || (p.href === "/preorder/status" && pathname === "/order-status") ? "page" : undefined}>
               {p.label}
             </Link>
           </li>
