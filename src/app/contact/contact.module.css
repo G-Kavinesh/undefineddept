@@ -86,19 +86,6 @@
   line-height: 1.5;
 }
 
-.help {
-  margin-top: clamp(28px, 5vw, 62px);
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
-
-.help ul {
-  position: static;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-}
-
 @media (max-width: 760px) {
   .content {
     grid-template-columns: minmax(0, 1fr);

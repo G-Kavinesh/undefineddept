@@ -45,6 +45,7 @@ export default function ContactPage() {
   return (
     <PageShell>
       <div className={s.contact}>
+        <InfoNav />
         <div className={`ud-wrap ${s.inner}`}>
           <div className={s.content}>
             <div className={s.intro}>
@@ -90,10 +91,6 @@ export default function ContactPage() {
                 </form>
               )}
             </section>
-          </div>
-
-          <div className={s.help}>
-            <InfoNav />
           </div>
         </div>
       </div>

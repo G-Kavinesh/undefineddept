@@ -935,40 +935,71 @@ textarea.ud-input {
 
 /* ---------- Info pages (help, legal) ---------- */
 
-.ud-info {
-  display: grid;
-  grid-template-columns: minmax(160px, 1fr) 3fr;
-  gap: clamp(32px, 5vw, 80px);
-  padding-top: clamp(32px, 4vw, 56px);
-  padding-bottom: clamp(64px, 9vw, 128px);
+.ud-info-nav {
+  background: #111;
+  color: #fff;
 }
 
 .ud-info-nav ul {
-  position: sticky;
-  top: 88px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  flex-wrap: wrap;
+  gap: 0 clamp(14px, 3vw, 32px);
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 4px clamp(16px, 3vw, 40px);
+  list-style: none;
 }
 
 .ud-info-nav a {
-  color: var(--muted);
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 2px;
+  color: inherit;
+  font-size: 12px;
+  letter-spacing: 0.04em;
 }
 
-.ud-info-nav a:hover,
-.ud-info-nav a[aria-current="page"] {
-  color: var(--ink);
+.ud-info-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 2px 4px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s var(--ease);
 }
 
-.ud-info-nav a[aria-current="page"] {
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 2px;
+.ud-info-nav a:is(:hover, :focus-visible, [aria-current="page"]) {
+  color: inherit;
+}
+
+.ud-info-nav a:is(:hover, :focus-visible, [aria-current="page"])::after {
+  transform: scaleX(1);
+}
+
+.ud-info-nav a:focus-visible {
+  outline-color: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ud-info-nav a[aria-current="page"]::after {
+    animation: help-tab-underline 0.28s var(--ease) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ud-info-nav a::after {
+    transition: none;
+  }
+}
+
+@keyframes help-tab-underline {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 .ud-info-section {
@@ -992,19 +1023,6 @@ textarea.ud-input {
 
 .ud-info-section p {
   margin: 0;
-}
-
-@media (max-width: 760px) {
-  .ud-info {
-    grid-template-columns: 1fr;
-  }
-
-  .ud-info-nav ul {
-    position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 10px 20px;
-  }
 }
 
 /* ---------- Order lines (bag, checkout, pre-order) ---------- */
