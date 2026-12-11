@@ -170,10 +170,13 @@ vec3 shade(vec2 uv, vec2 p, float t) {
     q.x += amp / i * cos(i * 2.4 * q.y + t * 0.8 + u_seed);
     q.y += amp / i * cos(i * 1.7 * q.x + t * 0.6);
   }
-  float fold = 0.5 + 0.5 * sin(q.x + q.y);
+  bool mobileSilk = u_blackSilk > 1.5;
+  // Sweep the specular folds across the smaller mobile crop.
+  float phase = q.x + q.y + (mobileSilk ? t * 1.5 : 0.0);
+  float fold = 0.5 + 0.5 * sin(phase);
   if (u_blackSilk > 0.5) {
     float sheen = 0.16 * pow(fold, 5.0);
-    float highlight = 0.80 * pow(fold, 48.0);
+    float highlight = 0.80 * pow(fold, mobileSilk ? 20.0 : 48.0);
     return vec3(0.018 + sheen + highlight);
   }
   return palette(fold);
@@ -344,10 +347,16 @@ export default function SilkBackground({
     const dpr = Math.min(devicePixelRatio, 2);
     let raf = 0;
     let running = true;
+    let mobileSilk = false;
 
     function resize() {
       const w = canvas!.clientWidth;
       const h = canvas!.clientHeight;
+      const useMobileSilk = blackSilk && w <= 640;
+      if (useMobileSilk !== mobileSilk) {
+        mobileSilk = useMobileSilk;
+        gl!.uniform4f(loc.shape, 1.26, 0.09, mobileSilk ? 2 : 1, 0.00);
+      }
       const pw = Math.round(w * dpr);
       const ph = Math.round(h * dpr);
       if (canvas!.width !== pw || canvas!.height !== ph) {
