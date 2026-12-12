@@ -21,7 +21,7 @@
   --accent: #5a1520;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Height of the sticky header; things that sit under it use this */
-  --header-h: 76px;
+  --header-h: 70px;
 
   --bg: var(--paper);
   --text: var(--ink);
@@ -535,7 +535,17 @@ a.lt-row:hover .lt-arrow {
 
 /* ---------- Shared building blocks (every page) ---------- */
 
-/* Wide black italic for headlines, after the "undefined dept" wordmark */
+/* No italics anywhere on the site, including text the browser would slant by
+   default (emphasis, citations) */
+em,
+i,
+cite,
+var,
+dfn,
+address {
+  font-style: normal;
+}
+
 /* Big text everywhere: plain Helvetica / Arial, upright, regular weight, sentence case */
 .ud-display {
   font-family: var(--display);
@@ -935,48 +945,56 @@ textarea.ud-input {
 
 /* ---------- Info pages (help, legal) ---------- */
 
+/* Help pages links: a plain row of text on the page's own background, lined up
+   with the content column below. The page you are on is in black with a short line
+   under it. Wraps onto a second line on narrow screens. */
 .ud-info-nav {
-  background: #111;
-  color: #fff;
+  max-width: var(--info-nav-w, 820px);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 44px) clamp(16px, 3vw, 40px) 0;
+  box-sizing: content-box;
 }
 
 .ud-info-nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 clamp(14px, 3vw, 32px);
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 4px clamp(16px, 3vw, 40px);
+  gap: 4px clamp(18px, 3vw, 32px);
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
 .ud-info-nav a {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  padding: 0 2px;
-  color: inherit;
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  min-height: 40px;
+  color: var(--muted);
+  font-size: 14px;
+  transition: color 0.2s var(--ease);
 }
 
 .ud-info-nav a::after {
   content: "";
   position: absolute;
-  inset: auto 2px 4px;
-  height: 2px;
+  inset: auto 0 6px;
+  height: 1.5px;
   background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.22s var(--ease);
+  transition: transform 0.25s var(--ease);
 }
 
-.ud-info-nav a:is(:hover, :focus-visible, [aria-current="page"]) {
-  color: inherit;
+.ud-info-nav a:is(:hover, :focus-visible) {
+  color: var(--ink);
 }
 
-.ud-info-nav a:is(:hover, :focus-visible, [aria-current="page"])::after {
+.ud-info-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ud-info-nav a[aria-current="page"]::after {
   transform: scaleX(1);
 }
 
@@ -984,21 +1002,10 @@ textarea.ud-input {
   outline-color: currentColor;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ud-info-nav a[aria-current="page"]::after {
-    animation: help-tab-underline 0.28s var(--ease) both;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
+  .ud-info-nav a,
   .ud-info-nav a::after {
     transition: none;
-  }
-}
-
-@keyframes help-tab-underline {
-  from {
-    transform: scaleX(0);
   }
 }
 
@@ -1151,6 +1158,6 @@ textarea.ud-input {
 
 @media (max-width: 640px) {
   :root {
-    --header-h: 68px;
+    --header-h: 62px;
   }
 }

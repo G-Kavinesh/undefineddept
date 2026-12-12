@@ -16,7 +16,7 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-// The big italic page title with a small label above it, e.g. "(Help)" / "Contact"
+// The big page title with a small label above it, e.g. "(Help)" / "Contact"
 export function PageHead({
   label,
   title,

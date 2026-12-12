@@ -3,6 +3,14 @@
 
 /* ---------- Hero ---------- */
 
+/* Holds the one background canvas behind both the hero and the statement */
+.stage {
+  position: relative;
+  /* What shows until the background draws */
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
 .hero {
   position: relative;
   height: 100svh;
@@ -12,53 +20,8 @@
   align-items: center;
   justify-content: center;
   padding-top: var(--header-h); /* starts below the header */
-  /* Under the moving silk (SilkBackground), and what shows until it starts */
-  background: #0a0a0a;
-  overflow: hidden;
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
-  height: 34%;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.82));
-  pointer-events: none;
-}
-
-/* The chrome logo, wide and centred in the space below the header, over the silk.
-   Hidden until the hero is ready (.heroReady), then it settles in. */
-.heroLogo {
-  --logo-w: min(60vw, 960px);
-  position: relative;
-  z-index: 1;
-  width: var(--logo-w);
-  /* Optically centred: the letters carry most of the weight left of the image's
-     middle (the long top stroke reaches out to the right), so the logo moves right
-     by 4% of its width. And raised a little above the middle of the screen,
-     instead of the middle of the space below the header. */
-  left: calc(var(--logo-w) * 0.04);
-  top: calc(var(--header-h) / -2 - 4svh);
-  pointer-events: none;
-  opacity: 0;
-  transform: scale(1.05);
-  transition:
-    opacity 0.9s var(--ease),
-    transform 1.6s var(--ease);
-  will-change: opacity, transform;
-}
-
-.heroLogo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.heroReady .heroLogo {
-  opacity: 1;
-  transform: none;
-}
 
 .shopLink {
   position: absolute;
@@ -70,7 +33,7 @@
   align-items: center;
   min-height: 44px;
   color: #fff;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.07em;
   line-height: 1.2;
@@ -78,7 +41,7 @@
 }
 
 .shopLink span {
-  padding: 6px 11px;
+  padding: 9px 18px;
   border: 1px solid currentColor;
   border-radius: 999px;
   transition: background-color 0.24s var(--ease);
@@ -99,10 +62,36 @@
 /* ---------- Statement ---------- */
 
 .statement {
+  position: relative;
   padding: clamp(64px, 7vw, 112px) clamp(16px, 3vw, 40px);
   text-align: center;
-  background: var(--ink);
   color: var(--paper);
+}
+
+/* One dark gradient over the background, drawn by the statement but reaching up into the
+   bottom of the hero: clear at the top, darkest where the two sections meet, then
+   easing off. A single layer, so there is no seam between hero and statement. It sits
+   above the background and below the hero logo and the text. */
+.statement::before {
+  --fade: clamp(180px, 32svh, 360px);
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--fade)) 0 0;
+  z-index: 0;
+  background: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.88) var(--fade),
+    rgba(0, 0, 0, 0.88) calc(100% - 25%),
+    rgba(0, 0, 0, 0.75)
+  );
+  pointer-events: none;
+}
+
+.statementInner {
+  position: relative;
+  z-index: 2;
+  /* Keeps the lettering clear when bright characters flicker behind it */
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.6);
 }
 
 .statement :global(.ud-label) {
@@ -120,7 +109,7 @@
 /* Burgundy disappears on black, so the accent is the paper colour, dimmed */
 .statementText em {
   font-style: inherit;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .statementSub {
@@ -128,7 +117,7 @@
   max-width: 420px;
   font-size: 13px;
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* ---------- Scroll reveal ---------- */
@@ -147,22 +136,10 @@
 /* ---------- Small screens ---------- */
 
 @media (max-width: 640px) {
-  /* Only as tall as the logo needs, with room above and below */
+  /* Just tall enough for the whole width of the photo, under the header */
   .hero {
-    height: auto;
+    height: calc(var(--header-h) + 104vw);
     min-height: 0;
-    padding: calc(var(--header-h) + 16vw) 0 max(72px, 20vw);
-  }
-
-  /* Smaller; still nudged right, but not raised: the hero is only as tall as the
-     logo needs */
-  .heroLogo {
-    --logo-w: 66vw;
-    top: 0;
-  }
-
-  .shopLink {
-    bottom: 2px;
   }
 
   .statementText {
@@ -180,10 +157,6 @@
   .shopLink:is(:hover, :focus-visible) span {
     transform: none;
   }
-  .heroLogo {
-    transition: none;
-  }
-
   .ready .reveal {
     opacity: 1;
     transform: none;

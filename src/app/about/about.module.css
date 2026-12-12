@@ -39,7 +39,6 @@
   display: block;
   color: var(--accent);
   font-weight: 400;
-  font-style: italic;
 }
 
 .heroIntro {
@@ -140,7 +139,6 @@
   align-self: center;
   font-size: clamp(40px, 6vw, 86px);
   font-weight: 400;
-  font-style: italic;
 }
 
 .feature .chapterCopy {

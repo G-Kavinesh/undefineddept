@@ -1,4 +1,6 @@
 .contact {
+  /* Help links line up with this page's wider content column */
+  --info-nav-w: calc(1220px - 2 * clamp(16px, 3vw, 40px));
   --ink: #111;
   --paper: #fff;
   --muted: #515151;

@@ -165,7 +165,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             width={560}
             height={215}
             loading="eager"
-            fetchPriority={overlay ? "low" : "high"}
+            fetchPriority="high"
           />
         </Link>
 
