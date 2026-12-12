@@ -79,7 +79,7 @@
 
 .logo {
   display: block;
-  width: 124px;
+  width: 112px;
   /* The long top stroke makes the logo look high when centred; nudged down */
   translate: 0 5px;
 }
@@ -543,7 +543,7 @@
   }
 
   .logo {
-    width: 108px;
+    width: 98px;
   }
 }
 

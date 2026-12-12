@@ -27,7 +27,8 @@ const BG = 10; // #0a0a0a, same as the page behind it
 const FLICKER = 0.6;
 const FPS = 24;
 const SCANLINES = 0.28;
-const CHROMATIC_PX = 1; // red one pixel right, blue one pixel left
+const CHROMATIC_PX = 1; // red one pixel right, blue one pixel left (not on phones,
+// where each canvas pixel is blown up and the split shows as green and purple)
 const BLOOM = 0.6;
 const GRAIN = 0.4;
 const GLITCH = 0.2;
@@ -83,6 +84,7 @@ export default function AsciiBackground({
     let lit = new Uint32Array(0); // indexes of the cells worth drawing
     let litCount = 0;
     let vignette: CanvasGradient | null = null;
+    let chroma = CHROMATIC_PX;
 
     const bloom = document.createElement("canvas");
     const bloomCtx = bloom.getContext("2d");
@@ -93,6 +95,7 @@ export default function AsciiBackground({
       const rect = canvas!.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const scale = Math.min(1, Math.sqrt(MAX_PIXELS / (rect.width * rect.height)));
+      chroma = rect.width < 640 ? 0 : CHROMATIC_PX;
       w = Math.max(1, Math.round(rect.width * scale));
       h = Math.max(1, Math.round(rect.height * scale));
       canvas!.width = w;
@@ -255,8 +258,8 @@ export default function AsciiBackground({
             if (x >= w) break;
             const p = (row + x) * 4;
             // Colour split: red lands a pixel right, blue a pixel left
-            const pr = x + CHROMATIC_PX < w ? p + CHROMATIC_PX * 4 : p;
-            const pb = x - CHROMATIC_PX >= 0 ? p - CHROMATIC_PX * 4 : p;
+            const pr = x + chroma < w ? p + chroma * 4 : p;
+            const pb = x - chroma >= 0 ? p - chroma * 4 : p;
             if (r > out[pr]) out[pr] = r;
             if (g > out[p + 1]) out[p + 1] = g;
             if (b > out[pb + 2]) out[pb + 2] = b;

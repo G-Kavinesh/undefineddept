@@ -21,7 +21,7 @@
   --accent: #5a1520;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Height of the sticky header; things that sit under it use this */
-  --header-h: 70px;
+  --header-h: 76px;
 
   --bg: var(--paper);
   --text: var(--ink);
@@ -1158,6 +1158,6 @@ textarea.ud-input {
 
 @media (max-width: 640px) {
   :root {
-    --header-h: 62px;
+    --header-h: 68px;
   }
 }

@@ -25,10 +25,6 @@ export default function AboutPage() {
             <span>with no boundaries.</span>
           </h1>
           <div className={s.heroIntro}>
-            <p className={s.lead}>
-              So here&apos;s the thing. We&apos;re a small clothing label from Colombo, and yes, we
-              make clothes.
-            </p>
             <a className={s.storyLink} href="#our-story">
               Read our story <span aria-hidden="true">&darr;</span>
             </a>
