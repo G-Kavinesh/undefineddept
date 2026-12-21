@@ -18,27 +18,27 @@ import { useEffect, useRef, type RefObject } from "react";
 // who prefer reduced motion.
 
 // The look. Values follow the recipe this was built from (percentages / 100).
-const CELL = 3; // px per character cell
-const CONTRAST = 1.15;
-const GRAYSCALE = 0.92;
+export const CELL = 3; // px per character cell
+export const CONTRAST = 1.15;
+export const GRAYSCALE = 0.92;
 const TINT_OPACITY = 0.45; // black, overlay blend: deepens the darks
-const EDGE = 0.4; // edges of the subject drawn brighter
-const BG = 10; // #0a0a0a, same as the page behind it
-const FLICKER = 0.6;
-const FPS = 24;
-const SCANLINES = 0.28;
-const CHROMATIC_PX = 1; // red one pixel right, blue one pixel left (not on phones,
+export const EDGE = 0.4; // edges of the subject drawn brighter
+export const BG = 10; // #0a0a0a, same as the page behind it
+export const FLICKER = 0.6;
+export const FPS = 24;
+export const SCANLINES = 0.28;
+export const CHROMATIC_PX = 1; // red one pixel right, blue one pixel left (not on phones,
 // where each canvas pixel is blown up and the split shows as green and purple)
-const BLOOM = 0.6;
-const GRAIN = 0.4;
-const GLITCH = 0.2;
-const VIGNETTE = 0.38;
+export const BLOOM = 0.6;
+export const GRAIN = 0.4;
+export const GLITCH = 0.2;
+export const VIGNETTE = 0.38;
 const DROP = 0.16; // the models sit this share of the hero's height below its bottom edge
 const DROP_PHONE = 0.08; // the same on phones (under 640px wide), a little higher
-const MAX_PIXELS = 2_400_000; // beyond this the canvas is drawn smaller and scaled up
+export const MAX_PIXELS = 2_400_000; // beyond this the canvas is drawn smaller and scaled up
 
 // 3x3 glyphs: a ring for 0, a bar for 1
-const GLYPHS = [
+export const GLYPHS = [
   [1, 1, 1, 1, 0, 1, 1, 1, 1],
   [0, 1, 0, 0, 1, 0, 0, 1, 0],
 ];
@@ -383,18 +383,18 @@ export default function AsciiBackground({
   );
 }
 
-function clamp01(v: number) {
+export function clamp01(v: number) {
   return v < 0 ? 0 : v > 1 ? 1 : v;
 }
 
 // A black layer in overlay mode, at TINT_OPACITY: darks go darker, lights stay
-function overlayBlack(c: number) {
+export function overlayBlack(c: number) {
   const o = c < 0.5 ? 0 : 2 * c - 1;
   return c + (o - c) * TINT_OPACITY;
 }
 
 // A few tiles of grey noise, one picked at random each frame
-function makeGrainTiles() {
+export function makeGrainTiles() {
   const tiles: HTMLCanvasElement[] = [];
   for (let t = 0; t < 4; t++) {
     const c = document.createElement("canvas");
@@ -414,7 +414,7 @@ function makeGrainTiles() {
 }
 
 // Every other pixel row dark
-function makeScanPattern(ctx: CanvasRenderingContext2D) {
+export function makeScanPattern(ctx: CanvasRenderingContext2D) {
   const c = document.createElement("canvas");
   c.width = 1;
   c.height = 2;

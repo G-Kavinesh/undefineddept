@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/site/PageShell";
-import { instagramUrl, SOCIALS } from "@/lib/socials";
+import { COMING_SOON } from "@/lib/site";
+import { CONTACT_EMAIL, instagramUrl, SOCIALS } from "@/lib/socials";
 import AboutStory from "./AboutStory";
 import s from "./about.module.css";
 
@@ -124,11 +125,16 @@ export default function AboutPage() {
               </p>
               <p>
                 Got an idea, want to work with us, or just want to say hi? Seriously, hit us up.{" "}
-                <Link href="/contact">Get in touch</Link>
+                {/* The contact page is closed until launch */}
+                {COMING_SOON ? (
+                  <a href={`mailto:${CONTACT_EMAIL}`}>Get in touch</a>
+                ) : (
+                  <Link href="/contact">Get in touch</Link>
+                )}
               </p>
               <div className={s.actions}>
                 <Link href="/" className={`ud-btn ${s.primary}`}>
-                  See the first drop <span className="ud-arrow">→</span>
+                  {COMING_SOON ? "Back to home" : "See the first drop"} <span className="ud-arrow">→</span>
                 </Link>
                 {SOCIALS.instagram && (
                   <a href={instagramUrl()} target="_blank" rel="noopener noreferrer" className="ud-btn ud-btn-ghost">

@@ -4,9 +4,11 @@ import { COMING_SOON, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-// The shop and product pages are left out until launch (see SHOP_ROBOTS)
+// Until launch only home and about are open (see proxy.ts)
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", ...(COMING_SOON ? [] : ["/shop"]), "/about", "/links", "/contact", "/terms", "/privacy", "/cookies", "/accessibility"];
+  const pages = COMING_SOON
+    ? ["", "/about"]
+    : ["", "/shop", "/about", "/links", "/contact", "/terms", "/privacy", "/cookies", "/accessibility"];
   return [
     ...pages.map((path) => ({ url: `${SITE_URL}${path}` })),
     ...(COMING_SOON ? [] : products).map((p) => ({

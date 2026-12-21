@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { BotTrap, SignupError } from "@/components/SignupFields";
 import { addSubscriber, type SignupResult } from "@/lib/subscribers";
-import { SITE_NAME } from "@/lib/site";
+import { COMING_SOON, SITE_NAME } from "@/lib/site";
 import { CONTACT_EMAIL, instagramUrl, tiktokUrl } from "@/lib/socials";
 import s from "@/components/site/site.module.css";
 
@@ -86,6 +86,8 @@ export default function Footer() {
           )}
         </div>
 
+        {/* Until launch the shop and help pages are closed (see proxy.ts) */}
+        {!COMING_SOON && (
         <div>
           <div className={s.footerLabel}>Shop</div>
           <ul className={s.footerLinks}>
@@ -96,6 +98,7 @@ export default function Footer() {
             ))}
           </ul>
         </div>
+        )}
 
         <div>
           <div className={s.footerLabel}>Follow</div>
@@ -120,6 +123,7 @@ export default function Footer() {
           </ul>
         </div>
 
+        {!COMING_SOON && (
         <div>
           <div className={s.footerLabel}>Help</div>
           <ul className={s.footerLinks}>
@@ -132,6 +136,7 @@ export default function Footer() {
             <li><Link href="/accessibility">Accessibility</Link></li>
           </ul>
         </div>
+        )}
       </div>
 
       <div className={s.footerBottom}>

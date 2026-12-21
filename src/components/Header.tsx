@@ -5,16 +5,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart-context";
-import { SITE_NAME } from "@/lib/site";
+import { COMING_SOON, SITE_NAME } from "@/lib/site";
 import { instagramUrl, tiktokUrl } from "@/lib/socials";
 import { InstagramIcon, TikTokIcon } from "@/components/site/icons";
 import s from "@/components/site/site.module.css";
 
-const MAIN_LINKS = [
-  { href: "/shop", label: "Shop" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+// Until launch only the about page is open (see proxy.ts), so it is the only link
+const MAIN_LINKS = COMING_SOON
+  ? [{ href: "/about", label: "About" }]
+  : [
+      { href: "/shop", label: "Shop" },
+      { href: "/about", label: "About" },
+      { href: "/contact", label: "Contact" },
+    ];
 
 const SOCIAL_LINKS = [
   { href: instagramUrl(), label: "Instagram", Icon: InstagramIcon },
@@ -175,9 +178,11 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
               {label}
             </a>
           ))}
-          <Link href="/cart" className={bumping ? s.bump : ""} aria-current={pathname === "/cart" ? "page" : undefined}>
-            {bagLabel}
-          </Link>
+          {!COMING_SOON && (
+            <Link href="/cart" className={bumping ? s.bump : ""} aria-current={pathname === "/cart" ? "page" : undefined}>
+              {bagLabel}
+            </Link>
+          )}
         </div>
       </header>
 
@@ -222,9 +227,11 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
           </div>
           <nav className={s.drawerNav} aria-label="Main">
             {navLinks}
-            <Link href="/cart" aria-current={pathname === "/cart" ? "page" : undefined} onNavigate={resetMenu}>
-              {bagLabel}
-            </Link>
+            {!COMING_SOON && (
+              <Link href="/cart" aria-current={pathname === "/cart" ? "page" : undefined} onNavigate={resetMenu}>
+                {bagLabel}
+              </Link>
+            )}
           </nav>
           {SOCIAL_LINKS.length > 0 && (
             <div className={s.drawerSocials}>
