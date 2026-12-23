@@ -106,11 +106,7 @@ export default function AboutPage() {
                 young creatives get their first break, supporting local causes that actually matter to
                 people here, and opening some of the doors we wish had been open for us.
               </p>
-              <p>
-                We&apos;re starting small, and we&apos;ll be straight with you about that. Whenever we
-                commit to something, we&apos;ll tell you exactly what it is and show you where the
-                money went.
-              </p>
+              <p>We&apos;re starting small, and we&apos;ll be straight with you about that.</p>
             </div>
           </section>
 
@@ -120,8 +116,7 @@ export default function AboutPage() {
               <p>
                 We&apos;re right at the start. We&apos;d much rather grow slowly and do it properly than
                 blow up fast and be forgotten in a year. We want to make clothes that last, work with
-                people we respect and build something you&apos;re proud to be part of. Ideally it&apos;s
-                still around ten years from now, with a lot more people in it.
+                people we respect and build something you&apos;re proud to be part of.
               </p>
               <p>
                 Got an idea, want to work with us, or just want to say hi? Seriously, hit us up.{" "}

@@ -168,8 +168,11 @@ export default function AsciiTeaser({
       sctx.font = `700 100px ${FONT}`;
       const widest = Math.max(...lines.map((l) => sctx.measureText(l).width)) / 100;
       // Font size in cells: as wide as the area allows (room left for the cursor),
-      // and no more than about a third of its height
-      const size = Math.min((area.w * 0.86) / (widest + 0.6), (area.h * 0.34) / (lines.length * 0.95));
+      // and no more than about a third of its height. Smaller on phones, where it
+      // takes two lines.
+      const across = narrow ? 0.6 : 0.86;
+      const tall = narrow ? 0.24 : 0.34;
+      const size = Math.min((area.w * across) / (widest + 0.6), (area.h * tall) / (lines.length * 0.95));
       const cap = size * 0.72;
       const gap = size * 0.98;
       const blockH = cap + (lines.length - 1) * gap;
@@ -189,7 +192,8 @@ export default function AsciiTeaser({
       cursorAt = [];
       lines.forEach((line, l) => {
         const lw = sctx.measureText(line).width;
-        const x = area.x + (area.w - (lw + space + cursorW)) / 2;
+        // Each line centred on its own; the cursor hangs off the end
+        const x = area.x + (area.w - lw) / 2;
         const base = top + cap + l * gap;
         lineX.push(x);
         baselines.push(base);

@@ -1,8 +1,9 @@
 /* The coming soon home page: one screen of binary lettering with a glimpse of the
-   models (drawn by AsciiTeaser), and a line and the about link along the bottom. */
+   models (drawn by AsciiTeaser), the social links along the top and a line of copy
+   along the bottom. */
 
 .stage {
-  --copy-h: clamp(130px, 20svh, 190px);
+  --copy-h: clamp(70px, 12svh, 110px);
   position: relative;
   height: 100svh;
   min-height: 520px;
@@ -12,7 +13,51 @@
   color: var(--paper);
 }
 
-/* Everything between the header and the copy at the bottom */
+/* Instagram and TikTok, centred along the top, styled like the site header's links */
+.socials {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 3vw, 36px);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.socials a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+}
+
+.socials a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 10px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease);
+}
+
+.socials a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.socials a:focus-visible {
+  outline-color: #fff;
+}
+
+/* Everything between the links at the top and the copy at the bottom */
 .fit {
   position: absolute;
   inset: var(--header-h) 0 var(--copy-h);
@@ -36,42 +81,8 @@
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* Same pill as the launch hero's shop link */
-.aboutLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: clamp(10px, 2svh, 22px);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.aboutLink span {
-  padding: 9px 18px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  background-color: rgb(10 10 10 / 60%);
-  transition: background-color 0.24s var(--ease);
-}
-
-.aboutLink:is(:hover, :focus-visible) {
-  color: #fff;
-}
-
-.aboutLink:is(:hover, :focus-visible) span {
-  background-color: rgb(255 255 255 / 13%);
-}
-
-.aboutLink:focus-visible {
-  outline-color: #fff;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .aboutLink span {
+  .socials a::after {
     transition: none;
   }
 }
